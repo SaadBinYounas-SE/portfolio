@@ -1,0 +1,242 @@
+.root {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  font-size: clamp(10px, 3cqw, 16px);
+  line-height: 1;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ---------- Search bar ---------- */
+
+.bar {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  height: 2.9em;
+  padding: 0 1em;
+  background: var(--scene-bg);
+  border-bottom: 1px solid var(--scene-line);
+  white-space: nowrap;
+}
+
+.barLabel {
+  color: var(--scene-soft);
+}
+
+.query {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+.caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.15em;
+  margin-left: 0.15em;
+  background: currentColor;
+}
+
+.caretIdle {
+  opacity: 0.35;
+}
+
+.status {
+  margin-left: auto;
+  color: var(--scene-soft);
+}
+
+/* ---------- Map and list ---------- */
+
+.body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+}
+
+.map {
+  position: relative;
+  z-index: 0;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.svg {
+  position: absolute;
+  left: 5%;
+  top: 5%;
+  width: 90%;
+  height: 90%;
+  overflow: visible;
+}
+
+.leadV {
+  display: none;
+}
+
+.panel {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: clamp(118px, 38%, 440px);
+  background: var(--scene-bg);
+  border-left: 1px solid var(--scene-line);
+}
+
+.list {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6em;
+  height: 2.5em;
+  padding: 0 1em;
+  color: var(--scene-soft);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.headSwap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+
+.headSwap > * {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6em;
+}
+
+.chip {
+  padding: 0.3em 0.5em;
+  border: 1px solid currentColor;
+  color: var(--scene-fg);
+}
+
+.rows {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: 3.1em;
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0 1em;
+  border-top: 1px solid var(--scene-line);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.idx {
+  flex: none;
+  color: var(--scene-soft);
+}
+
+.name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: clip;
+  letter-spacing: -0.01em;
+}
+
+.tag {
+  display: none;
+  margin-left: auto;
+  color: var(--scene-soft);
+}
+
+/* ---------- The list made by hand ---------- */
+
+.handName {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.3em;
+  font-style: italic;
+  color: var(--scene-soft);
+}
+
+.handIdx {
+  flex: none;
+  width: 1.2em;
+  font-style: italic;
+  color: var(--scene-soft);
+  opacity: 0.7;
+}
+
+.scribble {
+  position: absolute;
+  left: -2%;
+  bottom: 0;
+  width: 104%;
+  height: 0.4em;
+  overflow: visible;
+}
+
+/* ---------- Shapes ---------- */
+
+@container (min-width: 540px) {
+  .tag {
+    display: block;
+  }
+}
+
+/* Square and tall frames: the list sits under the map. */
+@container (max-aspect-ratio: 23 / 20) {
+  .body {
+    flex-direction: column;
+  }
+
+  .panel {
+    width: 100%;
+    height: 45%;
+    border-left: 0;
+    border-top: 1px solid var(--scene-line);
+  }
+
+  .leadH {
+    display: none;
+  }
+
+  .leadV {
+    display: inline;
+  }
+}

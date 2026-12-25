@@ -7,7 +7,7 @@ import Story from "@/components/Story";
 import TechLogo from "@/components/TechLogo";
 import { getProject, projects } from "@/data/profile";
 import { extras, scenes } from "@/projects";
-import { groundClass } from "@/projects/_shared/grounds";
+import { groundClass, lineClass } from "@/projects/_shared/grounds";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -53,12 +53,12 @@ export default async function CaseStudy({ params }: Props) {
           </>
         }
       />
-      <div className={`relative h-[78vw] max-h-[52rem] min-h-[20rem] sm:h-[56vw] ${groundClass[p.ground]}`}>
+      <div className={`relative h-[78vw] max-h-[52rem] min-h-[20rem] border-t sm:h-[56vw] ${lineClass[p.ground]} ${groundClass[p.ground]}`}>
         <Scene mode="hero" />
       </div>
 
       {/* 2. facts */}
-      <dl className="gutter grid gap-x-10 gap-y-6 bg-ice py-8 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
+      <dl className={`gutter grid gap-x-10 gap-y-6 border-y border-ink/20 py-8 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 ${p.ground === "ice" ? "bg-snow" : "bg-ice"}`}>
         {facts.map(([k, v]) => (
           <div key={k}>
             <dt className="data text-rock">{k}</dt>

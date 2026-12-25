@@ -1,0 +1,41 @@
+import { CELL, cellView, cells, type Flow, type Layout, type Placement } from "./data";
+import styles from "./scene.module.css";
+
+/** One small square per lead. The same squares sit in the grid, cross over and queue in the lanes. */
+export default function Cells({
+  layout,
+  phase,
+  filled,
+  flow,
+  placed,
+  stutter,
+}: {
+  layout: Layout;
+  phase: number;
+  filled: boolean;
+  flow: Flow;
+  placed: Map<number, Placement>;
+  /** Cells shake against the frame (jam state, on screen, motion allowed). */
+  stutter: boolean;
+}) {
+  return (
+    <g fill="currentColor">
+      {cells.map((cell) => {
+        const v = cellView(cell, phase, filled, flow, placed, layout);
+        return (
+          <rect
+            key={cell.id}
+            className={stutter && cell.jitter ? `${styles.cell} ${styles.jitter}` : styles.cell}
+            width={CELL}
+            height={CELL}
+            style={{
+              transform: `translate(${v.x}px, ${v.y}px)`,
+              opacity: v.o,
+              transitionDelay: `${v.delayMove}ms, ${v.delayFade}ms`,
+            }}
+          />
+        );
+      })}
+    </g>
+  );
+}

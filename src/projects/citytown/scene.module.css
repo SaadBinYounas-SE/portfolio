@@ -1,0 +1,211 @@
+/* Layout shell. The scene sizes itself from its own box, not the window. */
+.root {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+
+.layout {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.art {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Source line. Dropped where it could not be read. */
+.source {
+  display: none;
+  margin: 0;
+  padding: 0 1rem 0.875rem;
+  max-width: 46rem;
+  color: var(--scene-fg);
+  opacity: 0.8;
+}
+
+.sourceOff {
+  visibility: hidden;
+}
+
+@container (min-width: 480px) {
+  .source {
+    display: block;
+  }
+}
+
+/* Hero: room for the picker under the picture on narrow boxes, beside it on wide ones. */
+.hero .layout {
+  padding-bottom: 2.75rem;
+}
+
+.hero .source {
+  display: block;
+  padding: 0 0.75rem 0.5rem;
+  font-size: 9px;
+  letter-spacing: 0.02em;
+}
+
+@container (min-width: 800px) {
+  .hero .layout {
+    padding-bottom: 0;
+    padding-left: 32%;
+  }
+
+  .hero .source {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 32%;
+    padding: 0 1.5rem 1.5rem 2rem;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* Picker */
+.controlsRoot {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  pointer-events: none;
+}
+
+.picker {
+  pointer-events: auto;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.75rem;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-top: 1px solid var(--scene-line);
+}
+
+.pickerLabel {
+  display: none;
+  margin: 0 0 0.75rem;
+  opacity: 0.8;
+}
+
+.cityBtn {
+  appearance: none;
+  margin: 0;
+  padding: 0 0.25rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--scene-fg);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.cityBtn:focus-visible {
+  outline: 2px solid var(--scene-fg);
+  outline-offset: -4px;
+}
+
+.cityBtnOn {
+  background: var(--scene-fg);
+  color: var(--scene-bg);
+}
+
+.cityBtnOn:focus-visible {
+  outline-color: var(--scene-bg);
+}
+
+.long {
+  display: none;
+}
+
+@container (min-width: 800px) {
+  .picker {
+    right: auto;
+    bottom: auto;
+    top: 0;
+    width: 32%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(1.5rem, 7cqh, 4.5rem) 1.5rem 0 2rem;
+    border-top: 0;
+  }
+
+  .pickerLabel {
+    display: block;
+  }
+
+  .cityBtn {
+    padding: 0.14em 0 0.14em 0.5em;
+    border-left: 0.16em solid transparent;
+    font-family: var(--font-sans);
+    font-size: clamp(1.5rem, 2.6cqw, 2.5rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    text-align: left;
+    text-transform: none;
+    opacity: 0.72;
+  }
+
+  .cityBtn:focus-visible {
+    outline-offset: 3px;
+  }
+
+  .cityBtnOn {
+    background: transparent;
+    color: var(--scene-fg);
+    border-left-color: var(--scene-fg);
+    opacity: 1;
+  }
+
+  .cityBtnOn:focus-visible {
+    outline-color: var(--scene-fg);
+  }
+
+  .short {
+    display: none;
+  }
+
+  .long {
+    display: inline;
+  }
+}
+
+/* Field of pages: each small paycheck appears on its own delay. */
+.run .mini {
+  animation: citytown-page-in 0.22s linear both;
+}
+
+@keyframes citytown-page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .run .mini {
+    animation: none;
+  }
+}
