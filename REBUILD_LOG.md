@@ -150,7 +150,7 @@ mountain section, red contact block, fonts, palette) is unchanged. Nothing on th
 ## Status
 
 - [x] Phase 1. Foundation: data model, scene contract with placeholders, pages, copy, redirects, resume. Lint and build clean.
-- [ ] Phase 2. Eight real scenes, one per project folder (built in parallel).
-- [ ] Phase 3. Integration: wire scenes, delete `ProjectDiagram.tsx`, lint, build, look at every page.
+- [x] Phase 2. Eight real scenes, one per project folder (built in parallel).
+- [x] Phase 3. Integration: wire scenes, delete `ProjectDiagram.tsx`, lint, build, look at every page.
 - [ ] Phase 4. Independent art-direction and quality review, one round of fixes.
 - [ ] Phase 5. Dev server on port 3001, final check of all routes.
