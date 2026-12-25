@@ -1,14 +1,20 @@
 import Link from "next/link";
-import { projects, splitTitle } from "@/data/profile";
+import { projects } from "@/data/profile";
+import { scenes } from "@/projects";
+import { groundClass, lineClass, softClass } from "@/projects/_shared/grounds";
 import Arrow from "./Arrow";
-import ProjectDiagram from "./ProjectDiagram";
 
+/**
+ * Four full-width entries, each on its own ground with its scene on the left,
+ * then a compact row of four tiles.
+ */
 export default function SelectedWork() {
-  const featured = projects.filter((p) => p.featured);
+  const large = projects.filter((p) => p.size === "large");
+  const compact = projects.filter((p) => p.size === "compact");
 
   return (
-    <section id="work" aria-labelledby="work-h" className="-scroll-mt-14 bg-granite text-snow [--diagram-bg:var(--color-granite)]">
-      <div className="gutter flex flex-wrap items-end justify-between gap-x-10 gap-y-6 pb-10 pt-20 md:pb-14 md:pt-28">
+    <section id="work" aria-labelledby="work-h" className="-scroll-mt-14">
+      <div className="gutter flex flex-wrap items-end justify-between gap-x-10 gap-y-6 bg-snow pb-10 pt-20 md:pb-14 md:pt-28">
         <h2 id="work-h" className="display text-[clamp(3.25rem,9vw,9rem)]">Selected work</h2>
         <Link href="/work" className="group mb-2 flex items-center gap-2 text-lg font-medium">
           <span className="link-rule">All {projects.length} projects</span>
@@ -17,37 +23,69 @@ export default function SelectedWork() {
       </div>
 
       <ul>
-        {featured.map((p) => {
-          const [name, kind] = splitTitle(p.title);
+        {large.map((p) => {
+          const Scene = scenes[p.slug];
           return (
-            <li key={p.slug} className="border-t border-snow/15">
-              <Link
-                href={`/work/${p.slug}`}
-                className="group gutter grid gap-x-10 gap-y-8 py-10 transition-colors duration-500 hover:bg-ink focus-visible:bg-ink md:py-14 lg:grid-cols-12"
-              >
-                <div className="lg:col-span-7">
-                  <p className="data flex flex-wrap gap-x-4 text-mist">
+            <li key={p.slug} className={groundClass[p.ground]}>
+              <Link href={`/work/${p.slug}`} className="group grid lg:grid-cols-12">
+                <div className={`relative aspect-[4/3] border-b lg:col-span-7 lg:aspect-auto lg:min-h-[min(46vw,42rem)] lg:border-b-0 lg:border-r ${lineClass[p.ground]}`}>
+                  <Scene mode="card" />
+                </div>
+
+                <div className="gutter flex flex-col justify-between gap-10 py-10 lg:col-span-5 lg:px-10 lg:py-12">
+                  <p className={`data flex flex-wrap gap-x-4 ${softClass[p.ground]}`}>
                     <span>{p.index}</span>
                     <span>{p.category}</span>
                     <span>{p.year}</span>
+                    {p.status && <span>{p.status}</span>}
                   </p>
-                  <h3 className="mt-4 flex items-start gap-3 text-[clamp(2.25rem,4.8vw,4.75rem)] font-medium leading-[0.95] tracking-[-0.04em]">
-                    {name}
-                    <Arrow className="mt-[0.12em] h-[0.5em] w-[0.5em] shrink-0 -translate-x-2 translate-y-2 opacity-0 transition-all duration-500 ease-out-expo group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:translate-y-0 group-focus-visible:opacity-100" />
-                  </h3>
-                  {kind && <p className="mt-2 text-xl font-medium tracking-[-0.015em] text-mist">{kind}</p>}
-                  <p className="mt-6 max-w-[58ch] text-snow/85">{p.blurb}</p>
-                  {p.metrics && (
-                    <ul className="data mt-7 flex flex-wrap gap-2">
-                      {p.metrics.map((m) => (
-                        <li key={m} className="border border-snow/25 px-2.5 py-1.5">{m}</li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
 
-                <div className="relative aspect-[4/3] border border-snow/15 p-5 text-snow transition-colors duration-500 group-hover:border-snow/40 sm:p-8 lg:col-span-5">
-                  <ProjectDiagram variant={p.diagram} />
+                  <div>
+                    <h3 className="text-[clamp(2.5rem,4.6vw,4.75rem)] font-medium leading-[0.95] tracking-[-0.04em]">{p.name}</h3>
+                    <p className={`mt-3 text-xl font-medium tracking-[-0.015em] ${softClass[p.ground]}`}>{p.kind}</p>
+                    <p className="mt-6 max-w-[44ch] text-lg">{p.line}</p>
+                  </div>
+
+                  <div className={`flex items-end justify-between gap-6 border-t pt-5 ${lineClass[p.ground]}`}>
+                    <dl className="flex flex-wrap gap-x-7 gap-y-3">
+                      {p.numbers.slice(0, 3).map((n) => (
+                        <div key={n.label}>
+                          <dd className="text-2xl font-medium leading-none tracking-[-0.03em]">{n.value}</dd>
+                          <dt className={`data mt-1.5 ${softClass[p.ground]}`}>{n.label}</dt>
+                        </div>
+                      ))}
+                    </dl>
+                    <span className="flex shrink-0 items-center gap-2 font-medium">
+                      <span className="link-rule group-hover:bg-[length:100%_1px] group-focus-visible:bg-[length:100%_1px]">Case study</span>
+                      <Arrow className="h-4 w-4 transition-transform duration-500 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+
+      <ul className="grid sm:grid-cols-2 xl:grid-cols-4">
+        {compact.map((p) => {
+          const Scene = scenes[p.slug];
+          return (
+            <li key={p.slug} className={groundClass[p.ground]}>
+              <Link href={`/work/${p.slug}`} className="group flex h-full flex-col">
+                <div className={`relative aspect-[4/3] border-b ${lineClass[p.ground]}`}>
+                  <Scene mode="card" />
+                </div>
+                <div className="gutter flex flex-1 flex-col py-7 xl:px-7">
+                  <p className={`data flex flex-wrap gap-x-4 ${softClass[p.ground]}`}>
+                    <span>{p.index}</span>
+                    <span>{p.category}</span>
+                  </p>
+                  <h3 className="mt-3 flex items-center justify-between gap-3 text-[clamp(1.75rem,2.3vw,2.25rem)] font-medium leading-none tracking-[-0.035em]">
+                    {p.name}
+                    <Arrow className="h-5 w-5 shrink-0 transition-transform duration-500 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </h3>
+                  <p className="mt-3 max-w-[40ch] text-[0.9375rem]">{p.line}</p>
                 </div>
               </Link>
             </li>

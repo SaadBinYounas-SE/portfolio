@@ -3,9 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Arrow from "@/components/Arrow";
 import PageIntro from "@/components/PageIntro";
-import ProjectDiagram from "@/components/ProjectDiagram";
+import Story from "@/components/Story";
 import TechLogo from "@/components/TechLogo";
-import { getProject, projects, splitTitle } from "@/data/profile";
+import { getProject, projects } from "@/data/profile";
+import { extras, scenes } from "@/projects";
+import { groundClass } from "@/projects/_shared/grounds";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -19,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = getProject(slug);
   if (!p) return {};
-  return { title: p.title, description: p.blurb };
+  return { title: `${p.name}, ${p.kind}`, description: p.line };
 }
 
 export default async function CaseStudy({ params }: Props) {
@@ -27,31 +29,37 @@ export default async function CaseStudy({ params }: Props) {
   const p = getProject(slug);
   if (!p) notFound();
 
-  const [name, kind] = splitTitle(p.title);
+  const Scene = scenes[p.slug];
+  const extra = extras[p.slug];
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
-  const [nextName, nextKind] = splitTitle(next.title);
-  const [first, ...body] = p.description;
+
+  const facts: [string, string][] = [
+    ["Role", p.role],
+    ["Year", p.year],
+    ["Type", p.category],
+  ];
+  if (p.status) facts.push(["Status", p.status]);
 
   return (
     <article>
+      {/* 1. name, line and the scene at full width */}
       <PageIntro
         size="lg"
-        title={name}
-        lead={kind ?? undefined}
+        title={p.name}
+        lead={p.line}
         trail={
           <>
-            <Link href="/work" className="link-rule">Work</Link> / {p.index}
+            <Link href="/work" className="link-rule">Work</Link> / {p.index} / {p.kind}
           </>
         }
       />
+      <div className={`relative h-[78vw] max-h-[52rem] min-h-[20rem] sm:h-[56vw] ${groundClass[p.ground]}`}>
+        <Scene mode="hero" />
+      </div>
 
-      {/* facts */}
-      <dl className="gutter grid gap-x-10 gap-y-6 bg-ice py-8 sm:grid-cols-2 lg:grid-cols-4">
-        {[
-          ["Role", p.role],
-          ["Year", p.year],
-          ["Type", p.category],
-        ].map(([k, v]) => (
+      {/* 2. facts */}
+      <dl className="gutter grid gap-x-10 gap-y-6 bg-ice py-8 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
+        {facts.map(([k, v]) => (
           <div key={k}>
             <dt className="data text-rock">{k}</dt>
             <dd className="mt-1 text-lg font-medium tracking-[-0.01em]">{v}</dd>
@@ -59,7 +67,7 @@ export default async function CaseStudy({ params }: Props) {
         ))}
         {p.links && (
           <div>
-            <dt className="data text-rock">Links</dt>
+            <dt className="data text-rock">{p.links.length > 1 ? "Links" : "Link"}</dt>
             <dd className="mt-1 flex flex-wrap gap-x-5 text-lg font-medium tracking-[-0.01em]">
               {p.links.map((l) => (
                 <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-1.5">
@@ -72,62 +80,61 @@ export default async function CaseStudy({ params }: Props) {
         )}
       </dl>
 
-      {/* architecture + outcomes */}
-      <section aria-label="Architecture and outcomes" className="grid bg-granite text-snow [--diagram-bg:var(--color-granite)] lg:grid-cols-12">
-        <div className="gutter aspect-[4/3] py-10 lg:col-span-7 lg:aspect-auto lg:h-[min(46vw,40rem)] lg:py-14">
-          <ProjectDiagram variant={p.diagram} />
-        </div>
-        {p.metrics && (
-          <ul className="border-t border-snow/15 lg:col-span-5 lg:flex lg:flex-col lg:border-l lg:border-t-0">
-            {p.metrics.map((m) => (
-              <li
-                key={m}
-                className="gutter flex flex-1 items-center border-b border-snow/15 py-6 text-[clamp(1.5rem,2.5vw,2.25rem)] font-medium leading-[1.05] tracking-[-0.03em] last:border-b-0 lg:px-9"
-              >
-                {m}
+      {/* 3. the story */}
+      <Story slug={p.slug} ground={p.ground} chapters={p.chapters} />
+
+      {extra && (
+        <section aria-labelledby="extra-h" className="gutter border-t border-ink/20 bg-snow py-16 md:py-24">
+          <h2 id="extra-h" className="text-[clamp(2.25rem,3.8vw,3.75rem)] font-medium leading-[0.98] tracking-[-0.04em]">
+            {extra.title}
+          </h2>
+          <div className="mt-10 max-w-5xl">
+            <extra.Component />
+          </div>
+        </section>
+      )}
+
+      {/* 4. numbers, very large */}
+      <section aria-labelledby="numbers-h" className="bg-granite text-snow">
+        <h2 id="numbers-h" className="data gutter pt-10 text-mist md:pt-14">In numbers</h2>
+        <dl className="gutter grid gap-x-10 pb-6 pt-4 md:grid-cols-2 md:pb-10">
+          {p.numbers.map((n) => (
+            <div key={n.label} className="flex flex-col-reverse justify-end gap-3 border-b border-snow/15 py-8 last:border-b-0 md:py-12 md:[&:nth-last-child(-n+2)]:border-b-0 md:[&:nth-child(odd):last-child]:col-span-2">
+              <dt className="max-w-[26ch] text-xl font-medium tracking-[-0.015em] text-mist">{n.label}</dt>
+              <dd className="text-[clamp(4rem,12.5vw,12.5rem)] font-medium leading-[0.84] tracking-[-0.055em]">{n.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* 5. built with */}
+      <section aria-labelledby="stack-h" className="gutter grid gap-x-10 gap-y-8 bg-snow py-16 md:py-24 lg:grid-cols-12">
+        <h2 id="stack-h" className="text-[clamp(2.25rem,3.8vw,3.75rem)] font-medium leading-[0.98] tracking-[-0.04em] lg:col-span-4">
+          Built with
+        </h2>
+        <div className="lg:col-span-7 lg:col-start-6">
+          <ul className="grid border-t border-ink/25 sm:grid-cols-2 sm:gap-x-10">
+            {p.tech.map((t) => (
+              <li key={t} className="flex items-center gap-3 border-b border-ink/25 py-3.5 font-medium">
+                <TechLogo name={t} className="h-[1.125rem] w-[1.125rem]" />
+                {t}
               </li>
             ))}
           </ul>
-        )}
-      </section>
-
-      {/* the story */}
-      <section className="gutter grid gap-x-10 gap-y-12 bg-snow py-16 md:py-24 lg:grid-cols-12">
-        <div className="lg:col-span-7 lg:col-start-1">
-          <p className="max-w-[40ch] text-[1.5rem] font-medium leading-[1.25] tracking-[-0.02em] md:text-[1.75rem]">{first}</p>
-          <div className="mt-10 max-w-[66ch] space-y-6 text-lg">
-            {body.map((para) => (
-              <p key={para.slice(0, 32)}>{para}</p>
-            ))}
-          </div>
+          <a href="#contact" className="group mt-10 flex max-w-md items-center justify-between bg-jacket px-5 py-4 text-lg font-medium transition-colors duration-300 hover:bg-ink hover:text-snow">
+            Discuss a project like this
+            <Arrow className="h-5 w-5 rotate-90 transition-transform duration-500 ease-out-expo group-hover:translate-y-1" />
+          </a>
         </div>
-
-        <aside aria-label="Stack" className="lg:col-span-4 lg:col-start-9">
-          <div className="lg:sticky lg:top-24">
-            <h2 className="data text-rock">Built with</h2>
-            <ul className="mt-3 border-t border-ink/25">
-              {p.tech.map((t) => (
-                <li key={t} className="flex items-center gap-3 border-b border-ink/25 py-3 font-medium">
-                  <TechLogo name={t} className="h-[1.125rem] w-[1.125rem]" />
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <a href="#contact" className="group mt-8 flex items-center justify-between bg-jacket px-5 py-4 text-lg font-medium transition-colors duration-300 hover:bg-ink hover:text-snow">
-              Discuss a project like this
-              <Arrow className="h-5 w-5 rotate-90 transition-transform duration-500 ease-out-expo group-hover:translate-y-1" />
-            </a>
-          </div>
-        </aside>
       </section>
 
-      {/* onward */}
+      {/* 6. onward */}
       <Link href={`/work/${next.slug}`} className="group gutter block bg-ice py-12 transition-colors duration-500 hover:bg-snow md:py-16">
         <span className="data text-rock">Next project / {next.index}</span>
         <span className="mt-4 flex items-end justify-between gap-6">
           <span>
-            <span className="display block text-[clamp(2.75rem,8vw,8rem)]">{nextName}</span>
-            {nextKind && <span className="mt-3 block text-xl font-medium tracking-[-0.015em] text-rock">{nextKind}</span>}
+            <span className="display block text-[clamp(2.75rem,8vw,8rem)]">{next.name}</span>
+            <span className="mt-3 block text-xl font-medium tracking-[-0.015em] text-rock">{next.kind}</span>
           </span>
           <Arrow className="mb-2 h-[clamp(2.5rem,6vw,6rem)] w-[clamp(2.5rem,6vw,6rem)] shrink-0 transition-transform duration-700 ease-out-expo group-hover:-translate-y-2 group-hover:translate-x-2" />
         </span>

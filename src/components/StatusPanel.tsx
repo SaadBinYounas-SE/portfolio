@@ -50,7 +50,7 @@ export default function StatusPanel() {
       <div className="relative pl-5">
         {/* bracket down the side of the readout */}
         <span aria-hidden className="absolute inset-y-0 left-0 w-2 border-y border-l border-mist/70" />
-        <p className="sr-only">Recent outcomes from the projects below</p>
+        <p className="sr-only">One outcome from each project below</p>
         <ul aria-hidden className="data flex min-h-[5.25rem] flex-col justify-end text-mist">
           {visible.map((n, i) => {
             const r = runLog[n % runLog.length];

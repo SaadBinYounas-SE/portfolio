@@ -121,3 +121,36 @@ Rebuild complete on 16 Nov 2026. Anything after this is iteration.
   (`params` is a Promise, `next/image` uses `preload` not `priority`).
 - Commands: `npm run dev` (port 3001), `npm run build`, `npm run lint`.
 - The contact form posts to Web3Forms with the key in `profile.ts` (same as the old site).
+
+---
+
+# Growth Engineer rebuild (branch `growth-engineer`)
+
+Started 25 Dec 2026. The site moves from "Full/Stack Engineer" to "Growth / Engineer": eight projects,
+each with its own animated scene and a chaptered case study. The shell (header, hero composition,
+mountain section, red contact block, fonts, palette) is unchanged. Nothing on this branch is pushed.
+
+## Rules that still apply
+
+- Red (`jacket`) means contact only. No scene uses it. BrandLift is the only scene with other colours.
+- No em dashes in visible text. Copy comes from `src/data/profile.ts`.
+- Do not submit the contact form (it sends real email). Do not push, deploy or merge.
+
+## How it is built
+
+- `src/data/profile.ts`: `Project` now has `name`, `kind`, `line`, `size`, `ground`, `chapters`, `numbers`, `status`.
+- `src/projects/<slug>/Scene.tsx`: one scene per project, all with `SceneProps` (`mode`: card, hero, chapter, thumb; `step`).
+- `src/projects/index.ts`: registry (`scenes`, and `extras` for blocks shown after the chapters, e.g. Sidago's `Compare`).
+- `src/projects/_shared/`: `SceneFrame`, `useSceneView` / `useReducedMotion`, ground colours.
+- `src/components/Story.tsx`: pinned scene + scrolling chapters on desktop, one still per chapter on phones.
+- `src/components/NumbersStrip.tsx`: six figures under the hero.
+- `next.config.ts`: four permanent redirects from old project URLs.
+- Resume: `public/Saad-Bin-Younas-Resume.pdf` replaced with the "Growth Engineer" version.
+
+## Status
+
+- [x] Phase 1. Foundation: data model, scene contract with placeholders, pages, copy, redirects, resume. Lint and build clean.
+- [ ] Phase 2. Eight real scenes, one per project folder (built in parallel).
+- [ ] Phase 3. Integration: wire scenes, delete `ProjectDiagram.tsx`, lint, build, look at every page.
+- [ ] Phase 4. Independent art-direction and quality review, one round of fixes.
+- [ ] Phase 5. Dev server on port 3001, final check of all routes.

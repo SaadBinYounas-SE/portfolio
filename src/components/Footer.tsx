@@ -13,7 +13,7 @@ export default function Footer() {
             <span className="text-[1.0625rem] font-semibold tracking-[-0.02em]">{profile.name}</span>
           </Link>
           <p className="mt-4 max-w-sm text-[0.9375rem] text-mist">
-            Full-stack and automation engineer. Systems owned from the first scoping call to the production deploy.
+            {profile.footerLine}
           </p>
         </div>
 
