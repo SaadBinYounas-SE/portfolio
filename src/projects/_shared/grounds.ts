@@ -42,7 +42,7 @@ export const softClass: Record<Ground, string> = {
   granite: "text-mist",
   ink: "text-mist",
   snow: "text-rock",
-  ice: "text-rock",
+  ice: "text-ink/70",
 };
 
 /** Hairline border colour on each ground. */

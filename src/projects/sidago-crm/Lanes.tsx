@@ -42,11 +42,10 @@ export default function Lanes({ layout, phase, labelClass }: { layout: Layout; p
         style={{ opacity: shown ? 1 : 0 }}
         fontFamily="var(--font-mono)"
         fontSize={19}
-        letterSpacing={0.4}
         fill="var(--scene-soft)"
       >
         {LANE_TOPS.map((top, i) => (
-          <text key={top} className={labelClass} x={lx} y={top - 8}>
+          <text key={top} className={labelClass} x={lx} y={top - 9}>
             {BRANDS[i].toUpperCase()}
           </text>
         ))}

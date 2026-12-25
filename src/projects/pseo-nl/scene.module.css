@@ -11,8 +11,8 @@
 }
 
 .field {
-  --p: clamp(68px, min(calc(100cqw / var(--fit-x)), calc(100cqh / var(--fit-y))), 220px);
-  --t: min(48cqw, 43cqh);
+  --p: clamp(76px, min(calc(100cqw / var(--fit-x)), calc(100cqh / var(--fit-y))), 220px);
+  --t: min(calc(var(--tpl-w) * 1cqw), calc(var(--tpl-h) * 1cqh));
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   position: absolute;
   inset: 0;
@@ -403,7 +403,7 @@
 .focusCtaLabel {
   display: block;
   padding-left: 17cqw;
-  font-size: 10.6cqw;
+  font-size: max(11px, 10.6cqw);
   font-weight: 500;
   line-height: 16cqw;
   white-space: nowrap;
@@ -435,12 +435,43 @@
   transition-delay: 600ms;
 }
 
+/* Instrument labels naming the parts of the template. Shown only when it is large enough. */
+.part {
+  position: absolute;
+  left: 7cqw;
+  color: var(--scene-soft);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 150ms linear;
+}
+
+.partHeading {
+  top: 20cqw;
+}
+
+.partText {
+  top: calc(67% + 2.5cqw);
+}
+
+.partButton {
+  left: calc(45% + 10cqw);
+  bottom: 7cqw;
+  line-height: 16cqw;
+}
+
+@container (min-width: 150px) {
+  .stage[data-phase="template"] .part {
+    opacity: 1;
+    transition-delay: 350ms;
+  }
+}
+
 /* ---------- Language label ---------- */
 
 .lang {
   position: absolute;
   left: 12px;
-  top: 12px;
+  bottom: 12px;
   display: flex;
   gap: 0.6em;
   padding: 3px 7px;

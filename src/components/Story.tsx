@@ -50,13 +50,14 @@ export default function Story({ slug, ground, chapters }: { slug: string; ground
               items.current[i] = el;
             }}
             data-step={i}
-            className="border-b border-ink/20 last:border-b-0 lg:flex lg:min-h-[86vh] lg:flex-col lg:justify-center"
+            className="border-b border-ink/20 last:border-b-0 lg:flex lg:min-h-dvh lg:flex-col lg:justify-center"
           >
             <div className={`relative aspect-[4/3] sm:aspect-[16/9] lg:hidden ${groundClass[ground]}`}>
               <Scene mode="chapter" step={i} />
             </div>
-            <div className={`gutter py-10 transition-opacity duration-500 lg:px-12 lg:py-16 ${i === step ? "" : "lg:opacity-45"}`}>
-              <p className="data text-rock">
+            <div className="gutter py-10 lg:px-12 lg:py-16">
+              <p className="data flex items-center gap-2.5 text-rock">
+                <span aria-hidden className={`hidden h-1.5 w-1.5 bg-ink transition-opacity duration-300 lg:block ${i === step ? "opacity-100" : "opacity-0"}`} />
                 {String(i + 1).padStart(2, "0")} / {total}
               </p>
               <h3 className="mt-4 text-[clamp(2.25rem,3.8vw,3.75rem)] font-medium leading-[0.98] tracking-[-0.04em]">{c.title}</h3>

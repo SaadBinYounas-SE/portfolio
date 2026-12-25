@@ -1,7 +1,7 @@
-import { CELL, cellView, cells, type Flow, type Layout, type Placement } from "./data";
+import { CELL, TINTS, cellView, cells, type Flow, type Layout, type Placement } from "./data";
 import styles from "./scene.module.css";
 
-/** One small square per lead. The same squares sit in the grid, cross over and queue in the lanes. */
+/** One small square per lead, in its brand's grey. The same squares jam the grid, cross the gap and sit in the lanes. */
 export default function Cells({
   layout,
   phase,
@@ -19,7 +19,7 @@ export default function Cells({
   stutter: boolean;
 }) {
   return (
-    <g fill="currentColor">
+    <g stroke="var(--scene-bg)" strokeWidth={1}>
       {cells.map((cell) => {
         const v = cellView(cell, phase, filled, flow, placed, layout);
         return (
@@ -28,8 +28,9 @@ export default function Cells({
             className={stutter && cell.jitter ? `${styles.cell} ${styles.jitter}` : styles.cell}
             width={CELL}
             height={CELL}
+            fill={TINTS[cell.brand]}
             style={{
-              transform: `translate(${v.x}px, ${v.y}px)`,
+              transform: `translate(${v.x}px, ${v.y}px) scale(${v.s ?? 1})`,
               opacity: v.o,
               transitionDelay: `${v.delayMove}ms, ${v.delayFade}ms`,
             }}

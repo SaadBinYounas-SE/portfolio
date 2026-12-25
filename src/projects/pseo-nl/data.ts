@@ -61,6 +61,9 @@ export type Layout = {
   /** The page pitch is the smaller of width / fitX and height / fitY. */
   fitX: number;
   fitY: number;
+  /** The lone template's width is at most this % of the frame width and this % of the frame height. */
+  templateW: number;
+  templateH: number;
   pages: WallPage[];
 };
 
@@ -113,15 +116,15 @@ function buildPages(cols: number, rows: number): WallPage[] {
   });
 }
 
-function layout(cols: number, rows: number, fitX: number, fitY: number): Layout {
-  return { cols, rows, fitX, fitY, pages: buildPages(cols, rows) };
+function layout(cols: number, rows: number, fitX: number, fitY: number, templateW = 48, templateH = 43): Layout {
+  return { cols, rows, fitX, fitY, templateW, templateH, pages: buildPages(cols, rows) };
 }
 
 /** Wall size and scale for each place the scene appears. */
 export const layouts: Record<SceneMode, Layout> = {
   hero: layout(15, 7, 7.5, 4.35),
   card: layout(11, 7, 5.2, 4.2),
-  chapter: layout(11, 7, 5.2, 4.6),
+  chapter: layout(11, 7, 5.2, 4.6, 62, 58),
   thumb: layout(11, 5, 5.2, 3.7),
 };
 

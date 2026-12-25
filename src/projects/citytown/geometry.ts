@@ -93,7 +93,34 @@ export const FALL = [
   { x: 34, y: 60, rotate: 3.4 },
 ];
 
-/** The field of pages: 31 by 11 is exactly 341. */
-export const FIELD = { cols: 31, rows: 11, x: 40, y: 214, pitchX: 720 / 31, pitchY: 31, w: 16, h: 22 };
+/** The till roll: one printed line per indexed page, 341 in all. */
+export const ROLL = { x: 450, y: 54, w: 270, pitch: 1.4, top: 14, bottom: 16 };
 
-export const MINI_PATH = "M0 0H16V21L14 22.6L12 21L10 22.6L8 21L6 22.6L4 21L2 22.6L0 21Z";
+const ROLL_COUNT = 341;
+const ROLL_HEIGHT = ROLL.top + ROLL_COUNT * ROLL.pitch + ROLL.bottom;
+
+/** Paper outline with a torn bottom edge. */
+export const rollPaper = (() => {
+  const rnd = seeded(53);
+  const teeth = 27;
+  const step = ROLL.w / teeth;
+  const pts: string[] = [];
+  for (let j = teeth; j >= 0; j--) {
+    const dy = j === 0 || j === teeth ? 0 : (j % 2 ? 1 : -1) * (1.5 + rnd() * 3);
+    pts.push(`${r1(ROLL.x + j * step)} ${r1(ROLL.y + ROLL_HEIGHT + dy)}`);
+  }
+  return `M${ROLL.x} ${ROLL.y}H${ROLL.x + ROLL.w}L${pts.join("L")}Z`;
+})();
+
+/** Every printed line: a description of uneven length and a short amount on the right. */
+export const rollLines = (() => {
+  const rnd = seeded(71);
+  let d = "";
+  for (let i = 0; i < ROLL_COUNT; i++) {
+    const y = r1(ROLL.y + ROLL.top + (i + 0.5) * ROLL.pitch);
+    const len = Math.round(112 + rnd() * 52);
+    const amount = Math.round(24 + rnd() * 16);
+    d += `M${ROLL.x + 18} ${y}h${len}M${ROLL.x + ROLL.w - 18 - amount} ${y}h${amount}`;
+  }
+  return d;
+})();

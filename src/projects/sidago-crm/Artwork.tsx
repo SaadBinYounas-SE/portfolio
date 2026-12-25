@@ -35,8 +35,9 @@ export default function Artwork({
     <div className={`${styles.wrap} ${still ? styles.still : ""} ${className}`}>
       <svg className={styles.svg} viewBox={`0 0 ${layout.w} ${layout.h}`} preserveAspectRatio="xMidYMid meet" focusable="false">
         <Lanes layout={layout} phase={phase} labelClass={labelClass} />
-        <OldFrame layout={layout} phase={phase} still={still} patternId={patternId} labelClass={labelClass} />
+        <OldFrame layout={layout} phase={phase} still={still} patternId={patternId} labelClass={labelClass} layer="back" />
         <Cells layout={layout} phase={phase} filled={filled} flow={flow} placed={placed} stutter={stutter} />
+        <OldFrame layout={layout} phase={phase} still={still} patternId={patternId} labelClass={labelClass} layer="front" />
       </svg>
     </div>
   );

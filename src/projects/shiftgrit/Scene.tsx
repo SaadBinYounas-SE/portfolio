@@ -62,7 +62,8 @@ export default function Scene({ mode, step = 0 }: SceneProps) {
         className="h-full w-full"
         style={{ overflow: "visible" }}
       >
-        <Wave cue={plan.wave} />
+        {/* Heavier in the small modes so the line holds at tile size. */}
+        <Wave cue={plan.wave} weight={mode === "card" || mode === "thumb" ? 3.75 : 2.5} />
         <Calendar cue={plan.slot} />
         <Ringing on={plan.ring} pulse={plan.ring && inView && !instant} instant={instant} />
         <Words cues={plan.words} />

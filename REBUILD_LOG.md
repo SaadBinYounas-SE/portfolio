@@ -152,5 +152,7 @@ mountain section, red contact block, fonts, palette) is unchanged. Nothing on th
 - [x] Phase 1. Foundation: data model, scene contract with placeholders, pages, copy, redirects, resume. Lint and build clean.
 - [x] Phase 2. Eight real scenes, one per project folder (built in parallel).
 - [x] Phase 3. Integration: wire scenes, delete `ProjectDiagram.tsx`, lint, build, look at every page.
-- [ ] Phase 4. Independent art-direction and quality review, one round of fixes.
-- [ ] Phase 5. Dev server on port 3001, final check of all routes.
+- [x] Phase 4. Independent art-direction and quality review, one round of fixes (Prospect Engine and Sidago CRM reworked; smaller fixes to the other six scenes and to shared components).
+- [x] Phase 5. Dev server on port 3001, final check of all routes.
+
+Next: Saad reviews on localhost. Nothing is pushed, merged or deployed. Known leftovers: `text-rock` labels on `ice` in a few scenes are below 4.5:1 contrast; the hero portrait preload warning in dev; reduced motion was checked in code, not rendered.

@@ -13,6 +13,9 @@ export default function FocusPage() {
         <span className={styles.focusTitle}>{pathTitles.lifted.nl}</span>
       </div>
       <span className={styles.focusLines} />
+      <span className={`data ${styles.part} ${styles.partHeading}`}>Heading</span>
+      <span className={`data ${styles.part} ${styles.partText}`}>Lines</span>
+      <span className={`data ${styles.part} ${styles.partButton}`}>Button</span>
       <div className={styles.focusCta}>
         <span className={styles.focusCtaLabel}>{startLabel}</span>
       </div>

@@ -16,7 +16,7 @@ export default function AboutTeaser() {
               key={p.title}
               className="border-b border-ink/35 py-7 md:border-b-0 md:border-r md:px-8 md:py-9 md:first:pl-0 md:last:border-r-0"
             >
-              <span className="data text-rock">0{i + 1}</span>
+              <span className="data text-ink/70">0{i + 1}</span>
               <h3 className="mt-3 text-[clamp(2rem,3.6vw,3.25rem)] font-medium leading-none tracking-[-0.035em]">{p.title}</h3>
               <p className="mt-4 max-w-[30ch] text-lg">{p.detail}</p>
             </li>

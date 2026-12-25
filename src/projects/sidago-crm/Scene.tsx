@@ -32,12 +32,12 @@ export default function Scene({ mode, step = 0 }: SceneProps) {
   }, [plays, entered, played]);
 
   useEffect(() => {
-    if (!plays || !inView) return;
+    if (!plays) return;
     const hold = TIMELINE[frame].hold;
     if (hold === undefined) return;
     const id = window.setTimeout(() => setFrame((f) => Math.min(f + 1, REST)), hold);
     return () => window.clearTimeout(id);
-  }, [plays, inView, frame]);
+  }, [plays, frame]);
 
   const current = plays ? TIMELINE[frame] : TIMELINE[REST];
   const phase = mode === "chapter" ? Math.max(0, Math.min(4, Math.round(step))) : current.phase;
@@ -49,7 +49,7 @@ export default function Scene({ mode, step = 0 }: SceneProps) {
   const flowing = live && phase === 4 && (mode === "hero" || mode === "chapter");
   useEffect(() => {
     if (!flowing) return;
-    const id = window.setTimeout(() => dispatch({ type: "tick" }), flow.fresh ? 2800 : 1300);
+    const id = window.setTimeout(() => dispatch({ type: "tick" }), flow.fresh ? 2600 : 1500);
     return () => window.clearTimeout(id);
   }, [flowing, flow.fresh, flow.t]);
 

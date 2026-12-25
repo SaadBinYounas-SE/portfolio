@@ -20,12 +20,15 @@ export function MonthLabels({ activeCol }: { activeCol: number }) {
   );
 }
 
+/** The names kept when rows are too short to label every one. */
+const KEPT = new Set(["Bali", "Lisbon", "Cape Town", "Hanoi", "Banff"]);
+
 /** Destination names down the side. Dropped by CSS when the rows get too short to read. */
 export function NameLabels({ activeRow }: { activeRow: number }) {
   return (
     <div className={styles.names}>
       {DESTINATIONS.map((d, r) => (
-        <span key={d.name} className={`${styles.name} ${r === activeRow ? styles.on : ""}`}>
+        <span key={d.name} className={`${styles.name} ${KEPT.has(d.name) ? styles.keep : ""} ${r === activeRow ? styles.on : ""}`}>
           {d.name}
         </span>
       ))}

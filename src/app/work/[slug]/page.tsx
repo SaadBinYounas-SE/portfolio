@@ -61,13 +61,13 @@ export default async function CaseStudy({ params }: Props) {
       <dl className={`gutter grid gap-x-10 gap-y-6 border-y border-ink/20 py-8 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 ${p.ground === "ice" ? "bg-snow" : "bg-ice"}`}>
         {facts.map(([k, v]) => (
           <div key={k}>
-            <dt className="data text-rock">{k}</dt>
+            <dt className="data text-ink/70">{k}</dt>
             <dd className="mt-1 text-lg font-medium tracking-[-0.01em]">{v}</dd>
           </div>
         ))}
         {p.links && (
           <div>
-            <dt className="data text-rock">{p.links.length > 1 ? "Links" : "Link"}</dt>
+            <dt className="data text-ink/70">{p.links.length > 1 ? "Links" : "Link"}</dt>
             <dd className="mt-1 flex flex-wrap gap-x-5 text-lg font-medium tracking-[-0.01em]">
               {p.links.map((l) => (
                 <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-1.5">
@@ -130,11 +130,11 @@ export default async function CaseStudy({ params }: Props) {
 
       {/* 6. onward */}
       <Link href={`/work/${next.slug}`} className="group gutter block bg-ice py-12 transition-colors duration-500 hover:bg-snow md:py-16">
-        <span className="data text-rock">Next project / {next.index}</span>
+        <span className="data text-ink/70">Next project / {next.index}</span>
         <span className="mt-4 flex items-end justify-between gap-6">
-          <span>
-            <span className="display block text-[clamp(2.75rem,8vw,8rem)]">{next.name}</span>
-            <span className="mt-3 block text-xl font-medium tracking-[-0.015em] text-rock">{next.kind}</span>
+          <span className="min-w-0">
+            <span className="display block break-words text-[clamp(2.25rem,8vw,8rem)]">{next.name}</span>
+            <span className="mt-3 block text-xl font-medium tracking-[-0.015em] text-ink/70">{next.kind}</span>
           </span>
           <Arrow className="mb-2 h-[clamp(2.5rem,6vw,6rem)] w-[clamp(2.5rem,6vw,6rem)] shrink-0 transition-transform duration-700 ease-out-expo group-hover:-translate-y-2 group-hover:translate-x-2" />
         </span>

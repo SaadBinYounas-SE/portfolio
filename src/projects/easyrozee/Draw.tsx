@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
+import { MARK_SIZE } from "./data";
 
 /** A piece of a screen that draws in once the lamp has arrived, and clears quickly when it leaves. */
 export function Draw({
@@ -48,7 +49,7 @@ export function Mark({
       fill={fill}
       textAnchor={anchor}
       fontFamily="var(--font-mono)"
-      fontSize={10.5}
+      fontSize={MARK_SIZE}
       letterSpacing={0.5}
     >
       {children}

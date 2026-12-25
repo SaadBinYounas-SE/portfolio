@@ -4,34 +4,40 @@ export const QUERY = "bakeries, Austin";
 
 export const FILTER_LABEL = "East";
 
+export type Face = "N" | "S" | "E" | "W";
+
 export type Shop = {
   name: string;
-  /** Centre of the shopfront in map units. */
+  side: "East" | "West";
+  /** The shopfront's footprint in map units. It sits on the edge of a block. */
   x: number;
   y: number;
-  side: "East" | "West";
+  w: number;
+  h: number;
+  /** The street side: where the awning goes. The number tag goes on the other side. */
+  face: Face;
 };
 
-/** In the order the search finds them. The order also draws the constellation. */
+/** In the order the search finds them. */
 export const shops: Shop[] = [
-  { name: "Copper Loaf", x: 70, y: 80, side: "West" },
-  { name: "Third Rise", x: 236, y: 38, side: "East" },
-  { name: "Oat & Ember", x: 142, y: 96, side: "West" },
-  { name: "Salt Crumb", x: 300, y: 130, side: "East" },
-  { name: "Night Oven", x: 98, y: 190, side: "West" },
-  { name: "Plain Flour Co.", x: 260, y: 174, side: "East" },
-  { name: "Rye Corner", x: 158, y: 248, side: "West" },
-  { name: "Little Proof", x: 326, y: 232, side: "East" },
-  { name: "Morning Batch", x: 198, y: 282, side: "East" },
+  { name: "Copper Loaf", side: "West", x: 50, y: 76, w: 14, h: 9, face: "S" },
+  { name: "Third Rise", side: "East", x: 226, y: 33, w: 14, h: 9, face: "N" },
+  { name: "Oat & Ember", side: "West", x: 81, y: 108, w: 9, h: 14, face: "W" },
+  { name: "Salt Crumb", side: "East", x: 296, y: 126, w: 14, h: 9, face: "S" },
+  { name: "Night Oven", side: "West", x: 92, y: 187, w: 14, h: 9, face: "N" },
+  { name: "Plain Flour Co.", side: "East", x: 256, y: 150, w: 9, h: 14, face: "E" },
+  { name: "Rye Corner", side: "West", x: 153, y: 258, w: 9, h: 14, face: "W" },
+  { name: "Little Proof", side: "East", x: 322, y: 205, w: 9, h: 14, face: "E" },
+  { name: "Morning Batch", side: "East", x: 218, y: 278, w: 14, h: 9, face: "S" },
 ];
 
-export const SHOP_SIZE = 11;
+export const TAG_SIZE = 13;
 
 /** Shop `i` is lit once `lit` shops have been found. */
 export const shopLit = (i: number, lit: number) => i < lit;
 
-/** The part of the map that must always be visible. Streets run on well past it. */
-export const VIEWBOX = "50 20 296 280";
+/** The part of the map that must always be visible. The town runs on well past it. */
+export const VIEWBOX = "38 20 304 280";
 
 /** The hand-made list in chapter one: three names done, the fourth abandoned mid-word. */
 export const handRows: { text: string; tilt: number; shift: number }[] = [
@@ -44,47 +50,47 @@ export const handRows: { text: string; tilt: number; shift: number }[] = [
 /** The listing someone is copying out by hand in chapter one. */
 export const HAND_FOCUS = 3;
 
-/* ---------- Streets ---------- */
+/* ---------- Streets and blocks ---------- */
 
-const X0 = -520;
-const X1 = 870;
-const Y0 = -360;
-const Y1 = 680;
-
-type Street = { at: number; from?: number; to?: number; major?: boolean };
+type Street = { at: number; major?: boolean };
 
 const vertical: Street[] = [
-  { at: -460 }, { at: -400 }, { at: -338 }, { at: -280 }, { at: -214, major: true }, { at: -160 },
-  { at: -96 }, { at: -38 }, { at: 20, from: 30 }, { at: 78, from: -82, to: 240 }, { at: 150 },
-  { at: 190, major: true }, { at: 268 }, { at: 334 }, { at: 392, to: 398 }, { at: 452 }, { at: 506 },
-  { at: 570, major: true }, { at: 628 }, { at: 690 }, { at: 750 }, { at: 810 },
+  { at: -520 }, { at: -460 }, { at: -400 }, { at: -338 }, { at: -280 }, { at: -214, major: true }, { at: -160 },
+  { at: -96 }, { at: -38 }, { at: 20 }, { at: 78 }, { at: 150 }, { at: 190, major: true }, { at: 268 },
+  { at: 334 }, { at: 392 }, { at: 452 }, { at: 506 }, { at: 570, major: true }, { at: 628 }, { at: 690 },
+  { at: 750 }, { at: 810 }, { at: 870 },
 ];
 
 const horizontal: Street[] = [
-  { at: -310 }, { at: -250 }, { at: -196, major: true }, { at: -136 }, { at: -82 }, { at: -24 },
-  { at: 30, to: 334 }, { at: 88 }, { at: 138, from: 78 }, { at: 182, major: true }, { at: 240 },
-  { at: 290 }, { at: 346 }, { at: 398, from: -214 }, { at: 460 }, { at: 512, major: true }, { at: 574 },
-  { at: 630 },
+  { at: -360 }, { at: -310 }, { at: -250 }, { at: -196, major: true }, { at: -136 }, { at: -82 }, { at: -24 },
+  { at: 30 }, { at: 88 }, { at: 138 }, { at: 182, major: true }, { at: 240 }, { at: 290 }, { at: 346 },
+  { at: 398 }, { at: 460 }, { at: 512, major: true }, { at: 574 }, { at: 630 }, { at: 680 },
 ];
+
+const half = (s: Street) => (s.major ? 5 : 3);
 
 /** One diagonal avenue, y = AV_C + AV_M * x. It gives the grid its character. */
 const AV_M = 0.944;
 const AV_C = -10;
+export const AVENUE_WIDTH = 8;
+export const avenuePath = `M-560 ${AV_C + AV_M * -560}L900 ${AV_C + AV_M * 900}`;
 
-function streetsPath(major: boolean): string {
-  const v = vertical
-    .filter((s) => Boolean(s.major) === major)
-    .map((s) => `M${s.at} ${s.from ?? Y0}V${s.to ?? Y1}`);
-  const h = horizontal
-    .filter((s) => Boolean(s.major) === major)
-    .map((s) => `M${s.from ?? X0} ${s.at}H${s.to ?? X1}`);
-  return [...v, ...h].join("");
+/** One block is left open as a square. */
+export const park = { x: 271, y: 33, w: 60, h: 52 };
+
+type Box = { x: number; y: number; w: number; h: number };
+
+function tagBox(s: Shop): Box {
+  const t = TAG_SIZE;
+  if (s.face === "S") return { x: s.x - 4, y: s.y - t - 4, w: s.w + 8, h: t + 4 };
+  if (s.face === "N") return { x: s.x - 4, y: s.y + s.h, w: s.w + 8, h: t + 4 };
+  if (s.face === "E") return { x: s.x - t * 1.7 - 4, y: s.y - 2, w: t * 1.7 + 4, h: s.h + 4 };
+  return { x: s.x + s.w, y: s.y - 2, w: t * 1.7 + 4, h: s.h + 4 };
 }
 
-export const streetPath = streetsPath(false);
-export const avenuePath = `${streetsPath(true)}M${X0} ${AV_C + AV_M * X0}L${X1} ${AV_C + AV_M * X1}`;
+const keepClear: Box[] = shops.flatMap((s) => [{ x: s.x - 5, y: s.y - 5, w: s.w + 10, h: s.h + 10 }, tagBox(s)]);
 
-/* ---------- Unlit buildings: one path, from a fixed seed so server and client agree ---------- */
+const overlaps = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 
 function seeded(seed: number) {
   let a = seed;
@@ -96,31 +102,48 @@ function seeded(seed: number) {
   };
 }
 
-function buildBuildings(): string {
+const rectPath = (b: Box) => `M${b.x} ${b.y}h${b.w}v${b.h}h${-b.w}z`;
+
+/** Blocks are the filled shapes; streets are the gaps left between them. From a fixed seed, so server and client agree. */
+function buildTown(): { blocks: string; buildings: string } {
   const rand = seeded(2026);
-  const parts: string[] = [];
-  for (const street of horizontal) {
-    if (street.at < -160 || street.at > 480) continue;
-    let x = -270;
-    while (x < 640) {
-      const w = 8 + Math.round(rand() * 8);
-      const h = 6 + Math.round(rand() * 5);
-      const above = rand() > 0.5;
-      const keep = rand() < 0.34;
-      const y = above ? street.at - h - 3 : street.at + 3;
-      const cx = x + w / 2;
-      const cy = y + h / 2;
-      const onStreet = vertical.some((s) => s.at > x - 3 && s.at < x + w + 3);
-      const onAvenue = Math.abs(cy - (AV_C + AV_M * cx)) < 14;
-      const onShop = shops.some((s) => Math.abs(s.x - cx) < 18 && Math.abs(s.y - cy) < 16);
-      if (keep && !onStreet && !onAvenue && !onShop) parts.push(`M${x} ${y}h${w}v${h}h${-w}z`);
-      x += w + 6 + Math.round(rand() * 14);
+  const blocks: string[] = [];
+  const buildings: string[] = [];
+  for (let i = 0; i < vertical.length - 1; i++) {
+    for (let j = 0; j < horizontal.length - 1; j++) {
+      const x = vertical[i].at + half(vertical[i]);
+      const y = horizontal[j].at + half(horizontal[j]);
+      const block: Box = {
+        x,
+        y,
+        w: vertical[i + 1].at - half(vertical[i + 1]) - x,
+        h: horizontal[j + 1].at - half(horizontal[j + 1]) - y,
+      };
+      if (block.x === park.x && block.y === park.y) continue;
+      blocks.push(rectPath(block));
+      if (block.x < -180 || block.x > 540 || block.y < -160 || block.y > 460) continue;
+      for (const top of [true, false]) {
+        let bx = block.x;
+        for (;;) {
+          const w = 7 + Math.round(rand() * 9);
+          const d = Math.min(5 + Math.round(rand() * 5), Math.floor(block.h / 2) - 2);
+          const keep = rand() < 0.6;
+          const gap = 2 + Math.round(rand() * 7);
+          if (bx + w > block.x + block.w) break;
+          const b: Box = { x: bx, y: top ? block.y : block.y + block.h - d, w, h: d };
+          const onAvenue = Math.abs(b.y + b.h / 2 - (AV_C + AV_M * (b.x + b.w / 2))) < 16;
+          if (keep && !onAvenue && !keepClear.some((k) => overlaps(k, b))) buildings.push(rectPath(b));
+          bx += w + gap;
+        }
+      }
     }
   }
-  return parts.join("");
+  return { blocks: blocks.join(""), buildings: buildings.join("") };
 }
 
-export const buildingPath = buildBuildings();
+const town = buildTown();
+export const blockPath = town.blocks;
+export const buildingPath = town.buildings;
 
 /* ---------- Timeline for card and hero ---------- */
 
@@ -132,19 +155,13 @@ function buildFrames(): Frame[] {
     f.push({ typed: c, lit: 0, filter: false, hold: c === QUERY.length ? 440 : 58 });
   }
   for (let n = 1; n <= shops.length; n++) {
-    f.push({ typed: QUERY.length, lit: n, filter: false, hold: n === shops.length ? 2800 : 360 });
+    f.push({ typed: QUERY.length, lit: n, filter: false, hold: n === shops.length ? 7000 : 360 });
   }
   return f;
 }
 
-const playFrames = buildFrames();
+/** The hero replays this from the start after a long hold on the last frame. */
+export const frames = buildFrames();
 
 /** The frame a card rests on: full search, every shop lit, full list. */
-export const REST = playFrames.length - 1;
-
-/** The hero carries on past the resting frame: filter, clear, then start again. */
-export const frames: Frame[] = [
-  ...playFrames,
-  { typed: QUERY.length, lit: shops.length, filter: true, hold: 3200 },
-  { typed: QUERY.length, lit: shops.length, filter: false, hold: 2000 },
-];
+export const REST = frames.length - 1;

@@ -7,7 +7,7 @@ import { useReducedMotion, useSceneView } from "../_shared/hooks";
 import type { SceneProps } from "../_shared/types";
 import AddressBar from "./AddressBar";
 import { CALENDAR_DROP, CHAPTER_PHASES, HOLDS, ORDER, STAGE_OF, VIEW, type Phase } from "./data";
-import { ApartLabels, BoardBack, BoardFrame, PageSkeleton, PostDetails, Prompt, WeekGrid } from "./Layers";
+import { ApartLabels, PageGhost, BoardBack, BoardFrame, PageSkeleton, PostDetails, Prompt, WeekGrid } from "./Layers";
 import Pieces from "./Pieces";
 import { ReadRail, StageRail } from "./Rails";
 import styles from "./scene.module.css";
@@ -20,7 +20,8 @@ import styles from "./scene.module.css";
 
 const LABEL = "A web address turns into a moodboard, a week of posts and one question: post this today?";
 const LAST = ORDER.length - 1;
-const BAR_CENTRE = 238;
+/** How far the bar drops when it stands alone, with the empty page outline hanging under it. */
+const BAR_CENTRE = 96;
 
 export default function Scene({ mode, step = 0 }: SceneProps) {
   const root = useRef<HTMLDivElement>(null);
@@ -68,6 +69,10 @@ export default function Scene({ mode, step = 0 }: SceneProps) {
           preserveAspectRatio="xMidYMid meet"
           fill="none"
         >
+          <motion.g initial={false} animate={{ opacity: phase === "address" ? 1 : 0 }} transition={fade()}>
+            <PageGhost top={88 + BAR_CENTRE} />
+          </motion.g>
+
           <motion.g
             initial={false}
             animate={{ opacity: phase === "page" ? 1 : phase === "apart" ? 0.16 : 0 }}

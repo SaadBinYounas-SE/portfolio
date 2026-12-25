@@ -30,6 +30,8 @@ export default function Scene({ mode, step = 0 }: SceneProps) {
     "--rows": layout.rows,
     "--fit-x": layout.fitX,
     "--fit-y": layout.fitY,
+    "--tpl-w": layout.templateW,
+    "--tpl-h": layout.templateH,
   } as CSSProperties;
 
   return (

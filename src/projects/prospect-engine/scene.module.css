@@ -95,6 +95,11 @@
   display: none;
 }
 
+/* Number tags on the map are dropped where they would be too small to read. */
+.mapTag {
+  display: none;
+}
+
 .panel {
   position: relative;
   z-index: 1;
@@ -213,14 +218,20 @@
 
 /* ---------- Shapes ---------- */
 
+@container (min-width: 380px) {
+  .mapTag {
+    display: inline;
+  }
+}
+
 @container (min-width: 540px) {
   .tag {
     display: block;
   }
 }
 
-/* Square and tall frames: the list sits under the map. */
-@container (max-aspect-ratio: 23 / 20) {
+/* Tall frames only: the list sits under the map. */
+@container (max-aspect-ratio: 3 / 4) {
   .body {
     flex-direction: column;
   }

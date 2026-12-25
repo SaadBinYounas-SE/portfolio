@@ -20,8 +20,18 @@ export function LampShape() {
 }
 
 /** One phone's copy of the lamp. It travels to wherever the story has carried it. */
-export function TravellingLamp({ role, stage, instant }: { role: Role; stage: number; instant: boolean }) {
-  const slot = lampSlot(role, stage);
+export function TravellingLamp({
+  role,
+  stage,
+  extra,
+  instant,
+}: {
+  role: Role;
+  stage: number;
+  extra: number;
+  instant: boolean;
+}) {
+  const slot = lampSlot(role, stage, extra);
   return (
     <motion.g
       initial={false}

@@ -22,7 +22,7 @@ export type View = {
 type Args = { mode: SceneMode; step: number; entered: boolean; inView: boolean; reduced: boolean };
 
 /**
- * card: plays once to the resting frame. hero: plays, filters, clears, repeats.
+ * card: plays once to the resting frame. hero: plays, holds on the resting frame, repeats.
  * chapter: follows `step`. thumb and reduced motion: the resting frame.
  * The first render is always the resting frame, so the server picture is the finished one.
  */

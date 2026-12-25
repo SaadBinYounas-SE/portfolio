@@ -19,6 +19,19 @@ export function PageSkeleton() {
   );
 }
 
+/** Before anything is read: the empty outline of a page waiting under the address bar. Monochrome. */
+export function PageGhost({ top }: { top: number }) {
+  const h = 564 - top;
+  return (
+    <g fill="none" stroke="var(--scene-soft)" opacity={0.45}>
+      <rect x={50} y={top} width={700} height={h} strokeWidth={1.5} strokeDasharray="6 8" />
+      <rect x={84} y={top + 40} width={250} height={h - 150} strokeWidth={1.5} strokeDasharray="6 8" />
+      <path d={`M 370 ${top + 60} H 700 M 370 ${top + 92} H 620 M 370 ${top + 124} H 660`} strokeWidth={3} />
+      <path d={`M 84 ${564 - 70} H 716 M 84 ${564 - 42} H 560`} strokeWidth={3} />
+    </g>
+  );
+}
+
 export function ApartLabels() {
   return (
     <g className={styles.label} fill="var(--scene-soft)">
