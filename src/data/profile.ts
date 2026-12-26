@@ -1,17 +1,23 @@
 /**
  * Single source of truth for all portfolio content.
- * Every fact here is scraped from Saad's resume & cover letter — edit this
- * file to update the site, no component changes needed.
+ * Edit this file to update the site. No component changes needed.
  */
+
+import type { Ground } from "@/projects/_shared/grounds";
 
 export const profile = {
   name: "Saad Bin Younas",
   firstName: "Saad",
   lastName: "Bin Younas",
-  title: "Full-Stack Engineer & Automation Engineer",
-  roles: ["Full-Stack Engineer", "Automation Engineer"],
-  tagline:
-    "I own systems end-to-end — from database architecture and design docs to production code, deployment, and team review.",
+  title: "Growth Engineer",
+  siteTitle: "Saad Bin Younas, Growth Engineer",
+  description:
+    "Growth engineer with a full-stack background. I build products, launch them, and keep improving them on what the numbers say.",
+  tagline: "I build products, launch them, and keep improving them on what the numbers say.",
+  statement: "Most projects end at launch. Mine start there.",
+  currently: "Growth Engineer, PSEO Agency",
+  footerLine: "Growth engineer with a full-stack background. Working with teams in Europe and North America.",
+  workLead: "Eight products, from first idea to real numbers.",
   location: "Lahore, Pakistan",
   email: "ranasaadbinyounas@gmail.com",
   phone: "+92 332 448 5239",
@@ -27,29 +33,38 @@ export const profile = {
 
 /**
  * Web3Forms access key for the contact form.
- * Get a free key in ~30s at https://web3forms.com (just enter your email —
- * no account needed), then paste it here. Submissions arrive in that inbox.
- * Left as the demo placeholder until you swap in your own.
+ * Submissions arrive in the inbox the key was created for.
  */
 export const WEB3FORMS_ACCESS_KEY: string = "f7247774-8772-48eb-9ed7-385356e286ae";
 
 /* ------------------------------------------------------------------ */
-/* About — narrative adapted from the cover letter                     */
+/* Numbers strip, directly under the hero                              */
+/* ------------------------------------------------------------------ */
+
+export const numbers = [
+  { value: "1M+", label: "sales leads managed on one platform" },
+  { value: "44K", label: "search impressions in a month, on one site" },
+  { value: "15+", label: "languages on one website" },
+  { value: "6", label: "brands running on one sales platform" },
+  { value: "100+", label: "production automations" },
+  { value: "15+", label: "products shipped" },
+] as const;
+
+/* ------------------------------------------------------------------ */
+/* About                                                               */
 /* ------------------------------------------------------------------ */
 
 export const about = {
-  heading: "I build the systems businesses run on — end to end.",
   paragraphs: [
-    "I’m a software engineer comfortable operating across the full product lifecycle — from technical scoping and architecture through to deployment, handover, and the operational work that keeps systems running afterwards.",
-    "I turn ambiguous problems into production systems. I architect normalized, multi-tenant databases, build type-safe backends in NestJS, Node, and Python, and ship fast, responsive frontends in React and Next.js — then own the deployment, the migrations, and the reviews that keep them healthy. I lead delivery teams and hold the standard for what ships.",
-    "My work runs at real scale: white-label platforms holding hundreds of thousands of records and running entire sales floors, AI voice, vision, and generative features wired into live products, and data and automation pipelines that quietly replace whole manual workflows.",
-    "And I do it working directly with clients — scoping the requirements, writing the proposals and discovery documents, and translating business goals into systems they can depend on.",
+    "I started as a developer who was handed a project and asked to finish it. The more I shipped, the more I cared about what happened next: whether people found it, used it and came back.",
+    "Today I work on both sides of launch. I design and build the product, then follow how it performs in the market and change what isn’t working. That has meant sales platforms, AI products and sites with thousands of pages.",
+    "I’m most useful to teams that want one person to own a product from first idea to real numbers.",
   ],
-  stats: [
-    { value: "700K+", label: "records powering the systems I’ve built" },
-    { value: "100+", label: "production automations engineered" },
-    { value: "10+", label: "products shipped end-to-end" },
-    { value: "12+", label: "AI & automation integrations shipped" },
+  /** "Build, launch, grow" */
+  pillars: [
+    { title: "Build", detail: "Product thinking, architecture, full-stack development" },
+    { title: "Launch", detail: "Staged releases, quality checks, analytics from day one" },
+    { title: "Grow", detail: "Search visibility, conversion, steady improvement" },
   ],
 } as const;
 
@@ -60,9 +75,10 @@ export const about = {
 export type Experience = {
   role: string;
   company: string;
-  meta: string;
   location: string;
   period: string;
+  /** Small extra line under the dates. */
+  note?: string;
   current?: boolean;
   bullets: string[];
   tech: string[];
@@ -70,62 +86,61 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
-    role: "Automation Engineer & Full-Stack Developer",
-    company: "Automaxion LLC",
-    meta: "Full-Time · On-Site",
-    location: "Lahore, PK",
-    period: "Aug 2025 — Present",
+    role: "Growth Engineer",
+    company: "PSEO Agency",
+    location: "Netherlands, remote",
+    period: "Jul 2026 – Present",
     current: true,
     bullets: [
-      "Own the full delivery lifecycle across concurrent client engagements — scoping, system design, architecture, full-stack implementation, deployment, and handover.",
-      "Architect and build multi-tenant platforms end to end — normalized PostgreSQL schemas, type-safe NestJS and Python services, and React frontends — including a white-label CRM that runs a client’s entire sales operation.",
-      "Integrate AI into client-facing products: voice agents that handle live booking and ordering calls, and vision and generative pipelines that turn a website into branded ad content.",
-      "Build the data and automation layer — scraping and lead-generation pipelines, ETL migrations off no-code platforms, and event-driven and scheduled workflows that replace manual processes outright.",
-      "Maintain and extend mature no-code/low-code platforms (Airtable, N8N, Make.com, Google Apps Script) in production while concurrently delivering full-stack rebuilds that succeed them.",
-      "Lead a small delivery team via GitHub — issue assignment, branch and pull-request review, cross-service coordination — and own production operations, including security incident response across client repositories.",
-      "Produce end-to-end technical documentation — architecture diagrams, ER and state diagrams, QA test plans, and formal discovery and migration proposals guiding clients from no-code platforms to bespoke full-stack solutions.",
+      "Plan, build and grow search-led products: directories, data sites and marketing websites that earn their audience from Google.",
+      "Run programmatic SEO end to end: keyword research, page templates, structured data, internal linking and staged releases.",
+      "Build and maintain a multilingual agency website in 15+ languages, with free tools that turn visitors into sign-ups.",
+      "Track every release in Google Search Console, GA4 and Ahrefs, then change what the numbers say isn’t working.",
+      "Set up analytics and conversion tracking so product decisions rest on real visitor data.",
     ],
-    tech: [
-      "NestJS",
-      "React",
-      "TypeScript",
-      "PostgreSQL",
-      "RabbitMQ",
-      "Drizzle ORM",
-      "Python",
-      "Airtable",
-      "N8N",
-      "Retell AI",
+    tech: ["Programmatic SEO", "Google Search Console", "GA4", "Ahrefs", "Structured data", "Next.js", "React", "TypeScript", "Supabase"],
+  },
+  {
+    role: "Full-Stack Engineer, previously Automation Engineer",
+    company: "Automaxion LLC",
+    location: "Lahore",
+    period: "Aug 2025 – Nov 2026",
+    bullets: [
+      "Architected and led development of Sidago CRM, the web application that runs daily sales operations for a US telesales group. It launched with three brands, grew to six and carries around a million leads.",
+      "Ran its Airtable predecessor first. When that reached the platform’s limits, designed the replacement and moved the data across in stages.",
+      "Conceived and built BrandLift AI, which turns a website address into a moodboard and a month of scheduled, on-brand social posts.",
+      "Engineered 100+ production automations across Airtable, n8n and Make.com.",
+      "Created an AI voice agent that books therapy appointments by phone and follows up on four channels.",
+      "Led a small delivery team through issue planning, code review and releases.",
     ],
+    tech: ["NestJS", "React", "TypeScript", "PostgreSQL", "RabbitMQ", "Drizzle ORM", "Python", "Airtable", "N8N", "Retell AI"],
   },
   {
     role: "Junior Software Developer",
     company: "RTC League",
-    meta: "Mobile & Voice AI",
-    location: "Lahore, PK",
-    period: "Aug 2024 — Jan 2025",
+    location: "Lahore",
+    period: "Aug 2024 – Jan 2025",
     bullets: [
-      "Integrated Google’s Tacotron 2 text-to-speech model into the Alexander AI Voice module, enabling natural-language voice output within the mobile application.",
-      "Delivered module-based features across React Native (JavaScript) and native Android (Java) codebases, maintaining consistent cross-platform behaviour and participating in code reviews.",
+      "Integrated Google’s Tacotron 2 text-to-speech model into a mobile voice assistant.",
+      "Delivered features in React Native and native Android (Java).",
     ],
     tech: ["React Native", "Java (Android)", "Google Tacotron 2"],
   },
   {
     role: "Associate Web Developer",
     company: "PacsLink Corporation",
-    meta: "Enterprise Web & Desktop",
-    location: "Lahore, PK",
-    period: "Jun 2023 — Sep 2023",
+    location: "Lahore",
+    period: "Jun 2023 – Sep 2023",
     bullets: [
-      "Contributed to a desktop application for Lahore General Hospital built in Java with Oracle database integration, implementing data management and reporting modules.",
-      "Developed web application features for Chughtai Labs using PHP Laravel — backend logic, database-driven views, and REST endpoints.",
+      "Built reporting and data modules for a hospital system in Java and Oracle.",
+      "Developed web features for a diagnostics company in PHP Laravel.",
     ],
     tech: ["PHP Laravel", "Java", "Oracle"],
   },
 ];
 
 /* ------------------------------------------------------------------ */
-/* Education — expandable cards reveal the curriculum                  */
+/* Education                                                           */
 /* ------------------------------------------------------------------ */
 
 export type Education = {
@@ -142,10 +157,10 @@ export const education: Education[] = [
   {
     school: "FAST-NUCES",
     degree: "BS, Software Engineering",
-    period: "2021 — 2025",
+    period: "2021 – 2025",
     location: "Lahore, PK",
     summary:
-      "A rigorous, full-spectrum software engineering degree — from algorithms and systems fundamentals through architecture, databases, and the full software delivery process.",
+      "A rigorous, full-spectrum software engineering degree, from algorithms and systems fundamentals through architecture, databases, and the full software delivery process.",
     coursesLabel: "Core coursework",
     courses: [
       "Data Structures & Algorithms",
@@ -167,34 +182,23 @@ export const education: Education[] = [
   {
     school: "Pak Turk Maarif International Colleges",
     degree: "FSc. Pre-Engineering",
-    period: "2019 — 2021",
+    period: "2019 – 2021",
     location: "Lahore, PK",
     summary:
-      "Pre-engineering foundation with a heavy emphasis on mathematics and physics — the analytical groundwork for an engineering degree.",
+      "Pre-engineering foundation with a heavy emphasis on mathematics and physics: the analytical groundwork for an engineering degree.",
     coursesLabel: "Major subjects",
     courses: ["Mathematics", "Physics", "Chemistry", "Computer Science"],
   },
 ];
 
 /* ------------------------------------------------------------------ */
-/* Skills — presented as an aligned "spec sheet" of grouped stacks     */
+/* Skills                                                              */
 /* ------------------------------------------------------------------ */
 
 export type SkillGroup = {
   title: string;
-  icon:
-    | "code"
-    | "layout"
-    | "server"
-    | "database"
-    | "bolt"
-    | "rocket"
-    | "shield"
-    | "plug"
-    | "sparkles"
-    | "wrench";
   blurb: string;
-  /** Skill labels — matched against techIcons for brand logos where available. */
+  /** Skill labels, matched against techIcons for brand logos where available. */
   skills: string[];
   /** Concept groups render as text chips (no brand logos). */
   concepts?: boolean;
@@ -202,32 +206,40 @@ export type SkillGroup = {
 
 export const skillGroups: SkillGroup[] = [
   {
+    title: "Growth",
+    blurb: "Getting found, then getting chosen.",
+    concepts: true,
+    skills: [
+      "Programmatic SEO",
+      "Google Search Console",
+      "GA4",
+      "Ahrefs",
+      "Structured data",
+      "Conversion-focused design",
+    ],
+  },
+  {
     title: "Languages",
-    icon: "code",
     blurb: "The core I build in daily.",
     skills: ["TypeScript", "JavaScript", "Python", "Java", "C++"],
   },
   {
     title: "Frontend",
-    icon: "layout",
     blurb: "Web & mobile interfaces.",
     skills: ["React", "Next.js", "React Native", "Vite", "TanStack Query", "Tailwind CSS", "Expo"],
   },
   {
     title: "Backend & APIs",
-    icon: "server",
     blurb: "Services, endpoints & integrations.",
     skills: ["NestJS", "Node.js", "Fastify", "Express.js", "FastAPI", "Flask", "PHP Laravel", "Postman"],
   },
   {
     title: "Databases & ORM",
-    icon: "database",
     blurb: "Schema design to data access.",
     skills: ["PostgreSQL", "Supabase", "Drizzle ORM", "Prisma", "Firebase", "Oracle", "Google Sheets"],
   },
   {
     title: "Architecture & Systems",
-    icon: "plug",
     blurb: "How the pieces fit together.",
     concepts: true,
     skills: [
@@ -245,23 +257,11 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Automation & AI",
-    icon: "bolt",
-    blurb: "No-code pipelines and voice / vision AI.",
-    skills: [
-      "Airtable",
-      "N8N",
-      "Make.com",
-      "Google Apps Script",
-      "Retell AI",
-      "Google Vision",
-      "Video Intelligence",
-      "Imagen 3",
-      "Veo",
-    ],
+    blurb: "Workflow pipelines, voice agents and AI tools.",
+    skills: ["Airtable", "N8N", "Make.com", "Google Apps Script", "Retell AI", "OpenAI", "Claude Code"],
   },
   {
     title: "DevOps & Tools",
-    icon: "rocket",
     blurb: "Ship, run & collaborate.",
     skills: [
       "Vercel",
@@ -280,7 +280,7 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
-/** Logo belt under the hero — keys must match techIcons so each shows its brand logo. */
+/** Logo belt under the numbers. Keys must match techIcons so each shows its brand logo. */
 export const marqueeItems = [
   "React",
   "Next.js",
@@ -301,252 +301,342 @@ export const marqueeItems = [
 ];
 
 /* ------------------------------------------------------------------ */
-/* Projects — one unified, expandable list (featured + more builds)    */
+/* Projects: eight case studies                                        */
 /* ------------------------------------------------------------------ */
 
 export type ProjectLink = { label: string; href: string };
 
 export type Project = {
   index: string;
-  /** URL segment for the case-study page: /work/<slug>. */
+  /** URL segment for the case-study page: /work/<slug>. Also the key of its scene. */
   slug: string;
-  title: string;
+  name: string;
+  /** What kind of thing it is, shown under the name. */
+  kind: string;
   category: string;
   year: string;
   role: string;
-  /** Short line shown while the card is collapsed. */
-  blurb: string;
-  /** Full story revealed on expand. */
-  description: string[];
-  metrics?: string[];
+  /** The short line. */
+  line: string;
+  /** How it appears on the home page. */
+  size: "large" | "compact";
+  /** The block colour its scene and home-page entry sit on. */
+  ground: Ground;
+  /** For example "Pre-launch". */
+  status?: string;
+  chapters: { title: string; body: string }[];
+  numbers: { value: string; label: string }[];
   tech: string[];
-  /** Live / source links surfaced inside the case study. */
   links?: ProjectLink[];
-  diagram:
-    | "schema"
-    | "seo"
-    | "scraper"
-    | "voice"
-    | "generate"
-    | "airtable"
-    | "restaurant"
-    | "mobile"
-    | "sync";
-  featured?: boolean;
 };
 
 export const projects: Project[] = [
   {
     index: "01",
     slug: "sidago-crm",
-    title: "Sidago CRM — Multi-Brand White-Label Platform",
-    category: "Full-Stack Platform",
-    year: "2025 — Present",
-    role: "Architect & Backend Lead",
-    featured: true,
-    blurb:
-      "The operational backbone of a multi-brand U.S. telesales firm — a white-label platform running the client’s entire sales floor, on a schema and backend I designed and own.",
-    description: [
-      "The operational backbone for a multi-brand outbound telesales firm targeting U.S. small-cap public companies (NASDAQ / NYSE / OTC / TSX) — three sales brands and tens of thousands of leads, feeding the parent firm’s investment and financing engagements. I own the backend, the automations service, the shared schema package, and every production migration.",
-      "I designed the normalized PostgreSQL schema — a white-label organization → brand → sub-brand hierarchy with trigger-based audit logging and full role-based access control over JWT. The backend is a multi-service NestJS monorepo: a write-authority API alongside a cron- and event-driven automations service, fronted by a React + Vite app with role-scoped navigation and a TanStack Query data layer.",
-      "It runs the whole floor: lead assignment and call queues, dialer integration with call verification that reconciles agent-reported outcomes against carrier records, a configurable lead lifecycle, automated email tracks, leaderboards and scoring, and live dashboards. A shared server-side query layer gives every grid in the product real search, filtering, sorting, and nested grouping across the full dataset rather than the current page.",
-      "I also moved the business off its no-code predecessor — a staged, dry-runnable ETL migrating roughly 700K rows into PostgreSQL with de-duplication and data recovery — and re-architected the write path around an event-driven message queue when cross-continent latency made synchronous processing untenable.",
+    name: "Sidago CRM",
+    kind: "Multi-Brand Sales Platform",
+    category: "Full-scale web application",
+    year: "2025 – 2026",
+    role: "Architect & Lead Developer",
+    size: "large",
+    ground: "granite",
+    line: "A US sales floor outgrew the tool it ran on. I ran the old system, found its ceiling, and built what replaced it.",
+    chapters: [
+      {
+        title: "The floor.",
+        body: "A US telesales group ran its whole sales floor from one no-code base: several brands, a fast-growing pool of leads and dozens of automations doing the daily work. I ran that system day to day, so I knew exactly where it held and where it strained.",
+      },
+      {
+        title: "The ceiling.",
+        body: "The business kept growing and the platform didn’t. Automations pressed against its limits, so I moved the heaviest work off the platform. That bought time, and it also showed what the next system had to do.",
+      },
+      {
+        title: "The rebuild.",
+        body: "I designed Sidago CRM from the data model up. It covers the whole working day, from lead assignment and call queues to follow-ups, scoring and live reporting. Each role and brand sees only what it should, and every change leaves a trail.",
+      },
+      {
+        title: "The move.",
+        body: "You can’t close a sales floor to change its engine. The data was cleaned, de-duplicated and carried across in stages, with rehearsals before the real run.",
+      },
+      {
+        title: "What changed.",
+        body: "Slow work now waits in a queue instead of blocking the agent. The platform launched with three brands and grew to six, with a seventh on the way, and it now carries around a million leads.",
+      },
     ],
-    metrics: ["3 sales brands · 36K leads", "~700K rows migrated", "Multi-service backend", "Full RBAC & audit trail"],
-    tech: [
-      "NestJS",
-      "PostgreSQL",
-      "RabbitMQ",
-      "Drizzle ORM",
-      "React",
-      "Vite",
-      "TypeScript",
-      "Supabase",
-      "Socket.IO",
-      "Nginx",
+    numbers: [
+      { value: "1M+", label: "leads managed" },
+      { value: "3 to 6", label: "brands since launch" },
     ],
-    diagram: "schema",
+    tech: ["NestJS", "React", "TypeScript", "PostgreSQL", "RabbitMQ", "Drizzle ORM", "Supabase", "Vite", "TanStack Query", "Socket.IO", "Nginx", "Airtable", "N8N"],
   },
   {
     index: "02",
-    slug: "monthwisetravel",
-    title: "MonthWiseTravel — Programmatic SEO Engine",
-    category: "Programmatic SEO",
-    year: "2026",
-    role: "Solo Build",
-    featured: true,
-    blurb:
-      "208 pre-rendered, independently indexable pages generated from one config file and a single climate dataset — indexed by Google in ~10 days from a cold domain.",
-    description: [
-      "A programmatic SEO engine that generates 208 pre-rendered, independently indexable URLs from a single config file and one JSON dataset — a 15-destination × 12-month combinatorial matrix (180 leaf pages) plus 28 hub pages, all statically rendered at build time.",
-      "The build-time pipeline ingests roughly ten years of daily historical climate data per destination (~55,000 records) from the Open-Meteo Historical Weather API, aggregates it into monthly statistics, and persists a climate.json snapshot as the single source of truth — pages build from the snapshot, never from live API calls, so builds stay deterministic, reproducible, and independent of third-party uptime. The ingestion layer runs sequentially against an unauthenticated, rate-limited public API with throttled delays, retry and backoff, exposed as a re-runnable refresh script so the dataset regenerates on demand without touching application code.",
-      "Derived logic converts raw temperature and precipitation series into per-page judgments — average high and low in °C and °F, monthly rainfall, estimated rainy-day counts, and a Great / Good / Mixed / Avoid comfort verdict from defined threshold rules — so every page carries an answer rather than a data dump. A variable-driven copy layer templates titles, meta descriptions, H1s, intros, and packing recommendations with varied sentence construction to avoid scaled-content classification, and the entire technical SEO surface (sitemap, robots, canonicals, JSON-LD, BreadcrumbList) is generated from the same arrays that drive the routes. Adding one destination to a config array produces 12 new pages, a new hub, updated sitemap entries, and fully rewired internal linking — no template or route changes.",
-      "Instrumented in Google Search Console from day one to validate the pipeline end to end. From a cold-start domain with zero backlinks, pages were crawled and indexed within about ten days and began surfacing against real long-tail queries, with the structured data accepted by Google as a valid enhancement — confirming the whole generation approach works in production, not just in theory.",
+    slug: "brandlift-ai",
+    name: "BrandLift AI",
+    kind: "Brand Content Generator",
+    category: "AI product",
+    year: "2025 – 2026",
+    role: "Creator & Lead Developer",
+    size: "large",
+    ground: "snow",
+    line: "Give it a website address. It learns the brand, plans the campaign and asks before it posts.",
+    chapters: [
+      {
+        title: "The idea.",
+        body: "Creators and small brands know they should post every week. Few have a designer, a copywriter and a planner. Their website already holds most of the answers, so I built a product that starts there.",
+      },
+      {
+        title: "Reading the brand.",
+        body: "One address is the only input. BrandLift reads the site and works out its colours, typefaces, layout, imagery and tone of voice. It also explains what the brand sells and who it competes with.",
+      },
+      {
+        title: "The moodboard.",
+        body: "Everything comes together on one board that shows how the brand feels. The owner can correct any colour before moving on, so nothing is generated from a wrong guess.",
+      },
+      {
+        title: "The campaign.",
+        body: "The owner picks a rhythm, such as Monday, Wednesday and Friday. BrandLift fills the calendar with posts and reels in the brand’s own style, each with a caption, hashtags and alt text.",
+      },
+      {
+        title: "The last word.",
+        body: "When a post is due, BrandLift asks first. The owner can approve it, or describe a change in plain words and get a new version. Approved posts go out to the connected social accounts.",
+      },
     ],
-    metrics: ["208 static URLs", "~55K climate records", "Indexed in ~10 days", "Zero-touch scaling"],
-    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js", "Open-Meteo API", "Vercel"],
+    numbers: [],
+    tech: ["Python", "React", "Web scraping", "Language models", "Image and video generation"],
+  },
+  {
+    index: "03",
+    slug: "citytown",
+    name: "CityTown",
+    kind: "US Cost-of-Living Platform",
+    category: "Programmatic SEO product",
+    year: "2026",
+    role: "Growth Engineer",
+    size: "large",
+    ground: "ice",
+    line: "A US cost-of-living site built for search. Thousands of pages answer real questions, earn their traffic from Google and turn that traffic into revenue.",
+    chapters: [
+      {
+        title: "The goal.",
+        body: "CityTown was built as a search business. The plan was simple: answer a question people type into Google every day, earn the traffic, and let that traffic pay for the site.",
+      },
+      {
+        title: "The idea.",
+        body: "The question is what a paycheck is really worth. Pick a job and a city, and the page takes away tax, rent and everyday costs until one number is left. One template, fed with public US government data, produces a page for every job and city people search for.",
+      },
+      {
+        title: "What search did.",
+        body: "The product went from first sprint to launch in 30 days. Pages were released in stages, tracked in Google Search Console and improved on what the data showed. In 18 days, indexed pages went from 3 to 341.",
+      },
+    ],
+    numbers: [
+      { value: "2,636", label: "pages" },
+      { value: "179", label: "cities" },
+      { value: "40", label: "jobs" },
+      { value: "3 to 341", label: "indexed pages in 18 days" },
+    ],
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Google Search Console", "GA4", "Structured data"],
+    links: [{ label: "citytown.info", href: "https://citytown.info" }],
+  },
+  {
+    index: "04",
+    slug: "pseo-nl",
+    name: "PSEO.nl",
+    kind: "Agency Growth Website",
+    category: "Programmatic SEO project",
+    year: "2026",
+    role: "Growth Engineer",
+    size: "large",
+    ground: "ink",
+    line: "A programmatic SEO site for a Dutch agency, built as a funnel. Search brings visitors in, free tools let them test-drive the product, and sign-up is one step away.",
+    chapters: [
+      {
+        title: "The brief.",
+        body: "An agency that sells programmatic SEO needs its own site to prove the method. It had to rank for what the agency offers, explain the services and give visitors a reason to start.",
+      },
+      {
+        title: "The idea.",
+        body: "Build the site the way the agency builds for its clients. A small set of page templates carries services, industries, countries and cities across 15+ languages, so every page answers a real search. I led development, working from the art director’s designs.",
+      },
+      {
+        title: "The funnel.",
+        body: "Search brings the visitor in. Clear navigation shows the services, a free tool gives them something useful straight away, and sign-up is one step from there. More than 80 service and market pages, 118 help articles and 10+ free tools all lead to the same place.",
+      },
+    ],
+    numbers: [
+      { value: "15+", label: "languages" },
+      { value: "10+", label: "free tools" },
+      { value: "80+", label: "service and market pages" },
+      { value: "118", label: "help articles" },
+    ],
+    tech: ["Next.js", "React", "TypeScript", "Supabase", "Programmatic SEO", "Structured data", "Google Search Console"],
+  },
+  {
+    index: "05",
+    slug: "shiftgrit",
+    name: "ShiftGrit",
+    kind: "AI Medical Booking",
+    category: "AI voice and automation system",
+    year: "2025 – 2026",
+    role: "Automation Architect",
+    size: "compact",
+    ground: "granite",
+    line: "A front desk that runs itself. An AI voice agent books therapy appointments by phone, and a system of automations handles everything around the call.",
+    chapters: [
+      {
+        title: "The problem.",
+        body: "A therapy clinic’s front desk ran on people: answering calls, checking calendars, raising tickets, sending confirmations and reminders, and passing messages to the team. Every booking meant the same string of manual steps.",
+      },
+      {
+        title: "The system.",
+        body: "An AI voice agent answers the phone. It talks with the caller, checks real availability, respects each therapist’s limits and confirms a slot, or offers another when that one is full. Behind it, a set of connected automations links the calendar, the ticket desk, email, text messages and the team’s inbox.",
+      },
+      {
+        title: "What changed.",
+        body: "One booking now sets off everything after it: a ticket, a confirmation email, a text reminder and a message to the team. Almost all of the reception work runs on its own, and the staff spend their time with patients.",
+      },
+    ],
+    numbers: [],
+    tech: ["Retell AI", "Make.com", "Google Apps Script", "Freshdesk"],
+  },
+  {
+    index: "06",
+    slug: "easyrozee",
+    name: "EasyRozee",
+    kind: "Affiliate Marketplace App",
+    category: "Mobile app",
+    year: "2024 – 2025",
+    role: "Final-year team project",
+    size: "compact",
+    ground: "ice",
+    line: "A marketplace app where customers, sellers and affiliates each get their own experience.",
+    chapters: [
+      {
+        title: "The problem.",
+        body: "Affiliate selling needs three people to meet in one place: the seller with the product, the affiliate who shares it and the customer who buys it.",
+      },
+      {
+        title: "The idea.",
+        body: "Our three-person team built one app with three front doors. Sellers run a store and watch live sales analytics. Customers browse, fill a cart and leave reviews. Affiliates get a space of their own.",
+      },
+      {
+        title: "What it became.",
+        body: "A working final-year project with accounts, three roles, stores, reviews and seller analytics. Affiliate tracking stayed a prototype.",
+      },
+    ],
+    numbers: [],
+    tech: ["React Native", "Expo", "TypeScript", "Firebase"],
+  },
+  {
+    index: "07",
+    slug: "prospect-engine",
+    name: "Prospect Engine",
+    kind: "Local Business Lead Platform",
+    category: "Data product",
+    year: "2026",
+    role: "Lead Developer",
+    size: "compact",
+    ground: "ink",
+    line: "Finds local businesses by type and place, and turns them into a clean, searchable prospect list.",
+    chapters: [
+      {
+        title: "The problem.",
+        body: "Sales teams were building prospect lists by hand: search a type of business, open each listing, copy the details, repeat.",
+      },
+      {
+        title: "The idea.",
+        body: "Type a kind of business and a place. Results stream in as they are found, each with 14 or more public details, and land in a table you can search and filter.",
+      },
+      {
+        title: "What changed.",
+        body: "Past searches stay on file, and repeat searches update records instead of duplicating them. Each user has a private workspace, and any list exports as a CSV.",
+      },
+    ],
+    numbers: [
+      { value: "14+", label: "fields per business" },
+      { value: "Live", label: "results" },
+      { value: "Private", label: "workspace per user" },
+    ],
+    tech: ["React", "TypeScript", "Python", "PostgreSQL", "Docker"],
+  },
+  {
+    index: "08",
+    slug: "monthwisetravel",
+    name: "MonthWiseTravel",
+    kind: "When to Go, Where",
+    category: "Programmatic SEO site",
+    year: "2026",
+    role: "Solo build",
+    size: "compact",
+    ground: "snow",
+    line: "Answers “when should I visit?” for 15 destinations, and shows what search alone can do: around 44K impressions in one month.",
+    chapters: [
+      {
+        title: "The question.",
+        body: "“When should I go?” sounds simple, but most answers are opinions. Weather records hold a better one.",
+      },
+      {
+        title: "The idea.",
+        body: "Take ten years of daily weather for 15 destinations and turn it into one verdict a month: great, good, mixed or avoid. One configuration file produces every page.",
+      },
+      {
+        title: "What search did.",
+        body: "The site launched with 208 pages, and Google indexed 176 of them. In December 2026 it drew around 44K search impressions, and it earns revenue from that traffic. A small, useful dataset was enough to turn search into a working business.",
+      },
+    ],
+    numbers: [
+      { value: "44K", label: "search impressions in one month" },
+      { value: "208", label: "pages" },
+      { value: "176", label: "indexed by Google" },
+      { value: "~55K", label: "weather records" },
+    ],
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Open-Meteo", "Programmatic SEO", "Google Search Console", "Structured data"],
     links: [
       { label: "Live site", href: "https://monthwisetravel.vercel.app" },
       { label: "Source", href: "https://github.com/SaadBinYounas-SE/monthwisetravel" },
     ],
-    diagram: "seo",
-  },
-  {
-    index: "03",
-    slug: "yelpscraper",
-    title: "YelpScraper — Lead-Gen Scraper & Dashboard",
-    category: "Data Product",
-    year: "2026",
-    role: "Sole Developer",
-    featured: true,
-    blurb:
-      "A delivered, multi-user lead-generation dashboard — scraping business listings on demand and streaming them live into a searchable, exportable table.",
-    description: [
-      "A production web dashboard that scrapes Yelp business listings by any search term and U.S. location, on demand. Results stream live into a searchable, filterable, CSV-exportable table with per-business detail panels, full search history across every prior batch, and advanced AND-condition filtering over any field. Multi-user by design: email/password accounts, each user’s data stored privately and deduplicated by business, so re-running a search updates existing records instead of duplicating them.",
-      "React 19 + Vite on Vercel; a Python/Flask backend streaming results to the dashboard over Server-Sent Events; Playwright headless Chromium with BeautifulSoup parsing; PostgreSQL in Docker on a Contabo VPS, with JWT + bcrypt auth. A “deep search” mode visits each individual business profile to pull the three fields Yelp only exposes conditionally — present on roughly 60% of businesses in a sample run — bringing the capture to 14+ fields per record.",
-      "The hard part was never the scraper. Yelp sits behind an enterprise anti-bot system that blocks at the browser-fingerprint and IP-reputation level, so rotating proxies does not solve it — and it was the blocker that had stalled this build before I took it on. I diagnosed the failure as infrastructure-level rather than code-level and integrated a purpose-built unlocker service as a drop-in abstraction inside the existing Playwright layer, leaving the dashboard and data layer untouched.",
-      "Nine days from first client contact to a working end-to-end demo, about two weeks of active build, four weeks to full handover — source in the client’s own repo with commit history, environment variables, server credentials, and a generated PDF technical document covering architecture, stack rationale, schema, endpoints, and env reference. Hosting was engineered down to a flat ~$5–7/month, deliberately kept independent of data and traffic growth.",
-    ],
-    metrics: ["14+ fields per business", "Live result streaming", "Anti-bot layer solved", "Flat, traffic-independent hosting"],
-    tech: ["React", "TypeScript", "Python", "Flask", "Playwright", "PostgreSQL", "Docker", "Tailwind CSS", "Vercel"],
-    diagram: "scraper",
-  },
-  {
-    index: "04",
-    slug: "shiftgrit",
-    title: "ShiftGrit — AI Medical Booking Automation",
-    category: "AI Voice Automation",
-    year: "2025 — 2026",
-    role: "Automation Architect",
-    blurb:
-      "A Retell AI voice agent that books medical appointments end-to-end — checking live availability and orchestrating the whole post-call pipeline.",
-    description: [
-      "A fully automated booking and patient-communication system for a medical/therapy firm — replacing manual receptionist workflows end-to-end.",
-      "A Retell AI voice agent handles inbound patient booking calls, verifying doctor availability in Jane in real time and enforcing therapist-configured capacity limits before confirming or rerouting. Make.com orchestrates the post-call pipeline — Freshdesk ticket, Jane confirmation email, Textline SMS reminder, Missive routing — extended with Google Apps Script for conditional business logic beyond native platform capabilities.",
-    ],
-    metrics: ["Zero-touch bookings", "Real-time Jane availability", "4-channel post-call pipeline"],
-    tech: ["Retell AI", "Make.com", "Jane", "Freshdesk", "Missive", "Textline", "Google Sheets", "GAS"],
-    diagram: "voice",
-  },
-  {
-    index: "05",
-    slug: "brandlift-ai",
-    title: "BrandLift AI — Brand Content Generator",
-    category: "AI Product",
-    year: "2026",
-    role: "Full-Stack Developer",
-    blurb:
-      "Turns any website URL into branded social content — scraping brand tone from the DOM, then generating posts and video with Imagen 3 + Veo.",
-    description: [
-      "A full-stack AI platform that generates branded social-media ad content from nothing but a URL — scraping product data, colour palettes, typography, and brand tone straight from the site’s DOM.",
-      "Google Vision API analyses product imagery, Video Intelligence extracts scene-level metadata, and Imagen 3 + Veo generate moodboards, ad posts, and short-form videos. The Python backend runs as serverless functions on Vercel, with Google Analytics wired in for SEO and funnel tracking.",
-    ],
-    metrics: ["URL → branded content", "Imagen 3 + Veo generation", "Serverless Python on Vercel"],
-    tech: ["Python", "React", "Google Vision API", "Video Intelligence", "Imagen 3", "Veo", "Google Analytics"],
-    diagram: "generate",
-  },
-  {
-    index: "06",
-    slug: "sidago-airtable",
-    title: "Sidago CRM — Airtable Platform",
-    category: "No-Code Platform",
-    year: "2025",
-    role: "Sole Developer & Maintainer",
-    blurb:
-      "The predecessor CRM I owned solo — a 16-table, 489-field Airtable base running a full sales floor with 40+ custom automations.",
-    description: [
-      "The predecessor production CRM running the same multi-brand telesales business — a 16-table, 489-field Airtable base spanning 3 brands and ~36K leads, operating the client’s full sales floor (agents, dialing, validation, leaderboards, fixer workflows) until the full-stack migration.",
-      "Sole developer and maintainer: 40+ custom JavaScript automations (lead assignment, call-result handling, hot-lead lifecycle, leaderboard scoring, nightly sync), Mighty Caller VoIP with automated daily JWT refresh, Numverify + NeverBounce validation, and a self-hosted N8N instance offloading staged processing beyond platform-native limits.",
-    ],
-    metrics: ["16 tables · 489 fields", "40+ automations", "Self-hosted N8N"],
-    tech: ["Airtable", "Airtable Scripts", "N8N", "Mighty Caller", "Numverify", "NeverBounce"],
-    diagram: "airtable",
-  },
-  {
-    index: "07",
-    slug: "ai-restaurant",
-    title: "AI Restaurant — Inbound Voice Agent",
-    category: "AI Voice Concept",
-    year: "2025",
-    role: "Full-Stack Developer",
-    blurb:
-      "A concept platform where Retell AI takes complete food orders and reservations by phone — no human, no custom backend.",
-    description: [
-      "A concept AI platform where Retell AI handles complete inbound food ordering and table-reservation calls with no human involvement, and an owner dashboard allows real-time menu, pricing, and seating updates.",
-      "N8N orchestrates webhook-driven handoff between Retell AI call events and the frontend, routing order and reservation data without a custom backend.",
-    ],
-    metrics: ["Human-free ordering", "Live owner dashboard", "Backend-less via N8N"],
-    tech: ["React", "TypeScript", "Tailwind CSS", "Retell AI", "N8N", "Vite"],
-    diagram: "restaurant",
-  },
-  {
-    index: "08",
-    slug: "easyrozee",
-    title: "EasyRozee — Affiliate Marketing Platform",
-    category: "Mobile App (FYP)",
-    year: "2024 — 2025",
-    role: "Full Project Lifecycle",
-    blurb:
-      "My final-year project — a full-featured affiliate-marketing mobile app on React Native + Firebase, run through a complete Agile lifecycle.",
-    description: [
-      "A full-featured mobile application for the Pakistani affiliate-marketing market — product discovery, affiliate link generation, and performance tracking, built on Firebase auth, realtime database, and push notifications.",
-      "I managed the full project lifecycle in an Agile/Scrum process with Jira, producing a complete Software Project Management plan covering WBS, timeline, and resource allocation.",
-    ],
-    metrics: ["Firebase realtime + auth", "Affiliate link tracking", "Full Agile lifecycle"],
-    tech: ["React Native", "Expo", "TypeScript", "Firebase", "Jira"],
-    diagram: "mobile",
-  },
-  {
-    index: "09",
-    slug: "airtable-sheets-sync",
-    title: "Airtable ↔ Google Sheets Real-Time Sync",
-    category: "Integration Tool",
-    year: "2026",
-    role: "Sole Developer",
-    blurb:
-      "A live sync mirroring every Airtable CRUD op into Google Sheets — idempotent by external ID, killing a manual export-and-paste step.",
-    description: [
-      "A live sync tool mirroring every CRUD operation from Airtable into Google Sheets via JSON payloads POSTed to a Google Apps Script web-app endpoint.",
-      "I authored both sides — the Airtable Scripts producer and the GAS consumer — with idempotent record matching by external ID so reapplied updates never duplicate, eliminating a recurring manual export-and-paste step from the client’s reporting workflow.",
-    ],
-    metrics: ["Real-time CRUD mirror", "Idempotent by external ID", "Zero manual exports"],
-    tech: ["Airtable Scripts", "Google Apps Script", "Airtable REST API"],
-    diagram: "sync",
   },
 ];
-
-/** "Sidago CRM — Multi-Brand White-Label Platform" → ["Sidago CRM", "Multi-Brand White-Label Platform"] */
-export function splitTitle(title: string): [string, string | null] {
-  const [name, ...rest] = title.split(" — ");
-  return [name, rest.length ? rest.join(" — ") : null];
-}
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
 }
 
 /* ------------------------------------------------------------------ */
-/* Delivery lifecycle — the stages owned on every engagement           */
+/* Hero status panel: "Owned end to end"                               */
 /* ------------------------------------------------------------------ */
 
 export const lifecycle = [
-  { stage: "Scope", detail: "Requirements, proposals, discovery docs" },
-  { stage: "Architect", detail: "Schemas, services, system design" },
-  { stage: "Build", detail: "Type-safe backends, fast frontends" },
-  { stage: "Integrate", detail: "AI, voice, automation, third parties" },
-  { stage: "Deploy", detail: "Migrations, releases, infrastructure" },
-  { stage: "Operate", detail: "Reviews, incidents, handover" },
+  { stage: "Discover", detail: "The problem, the market, the goal" },
+  { stage: "Design", detail: "Product, data, architecture" },
+  { stage: "Build", detail: "Full-stack, automation, AI" },
+  { stage: "Launch", detail: "Staged releases, analytics" },
+  { stage: "Measure", detail: "Search, usage, conversion" },
+  { stage: "Improve", detail: "Change what isn’t working" },
 ] as const;
 
-/** One-line run summaries shown in the hero readout — each is a fact from a project above. */
+/** One-line run summaries shown in the hero readout. Each is a fact from a project above. */
 export const runLog = [
-  { job: "sidago-crm", action: "migrate", result: "~700K rows" },
-  { job: "monthwisetravel", action: "build", result: "208 pages" },
-  { job: "yelpscraper", action: "stream", result: "14+ fields" },
-  { job: "shiftgrit", action: "book", result: "zero-touch" },
-  { job: "sidago-airtable", action: "automate", result: "40+ scripts" },
-  { job: "brandlift-ai", action: "generate", result: "url to ads" },
+  { job: "sidago-crm", result: "1M+ leads" },
+  { job: "brandlift-ai", result: "url to campaign" },
+  { job: "citytown", result: "341 indexed" },
+  { job: "pseo-nl", result: "15+ languages" },
+  { job: "shiftgrit", result: "books by phone" },
+  { job: "easyrozee", result: "3 roles" },
+  { job: "prospect-engine", result: "14+ fields" },
+  { job: "monthwisetravel", result: "44K impressions" },
 ] as const;
+
+/* ------------------------------------------------------------------ */
+/* Contact                                                             */
+/* ------------------------------------------------------------------ */
+
+export const contact = {
+  topics: ["Build a product", "Grow a product", "Automation or AI", "Something else"],
+  lead: "A product to build, one to grow, or a seat to fill on your team. Tell me what you need.",
+} as const;
 
 /* ------------------------------------------------------------------ */
 /* Navigation                                                          */

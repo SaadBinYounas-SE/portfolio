@@ -55,7 +55,6 @@
 
 :root {
   --gutter: clamp(1.25rem, 3.1vw, 2.75rem);
-  --diagram-bg: var(--color-snow);
 }
 
 html {
@@ -158,7 +157,7 @@ body {
   transition: border-color 0.2s;
 }
 .field::placeholder {
-  color: color-mix(in srgb, var(--color-ink) 62%, transparent);
+  color: color-mix(in srgb, var(--color-ink) 82%, transparent);
 }
 .field:hover {
   border-bottom-color: var(--color-ink);
@@ -166,7 +165,7 @@ body {
 .field:focus {
   outline: none;
   border-bottom-color: var(--color-ink);
-  box-shadow: 0 1.5px 0 0 var(--color-ink);
+  box-shadow: 0 3px 0 0 var(--color-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,508 @@
+/*
+ * PSEO.nl scene. Everything is sized from one length, --p: the pitch of one page in the wall.
+ * Positions are measured from the centre of the frame, so the picture holds at any shape.
+ */
+
+.stage {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  color: var(--scene-fg);
+}
+
+.field {
+  --p: clamp(76px, min(calc(100cqw / var(--fit-x)), calc(100cqh / var(--fit-y))), 220px);
+  --t: min(calc(var(--tpl-w) * 1cqw), calc(var(--tpl-h) * 1cqh));
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------- The wall ---------- */
+
+.wall {
+  position: absolute;
+  left: calc(50% + var(--p) * 0.5);
+  top: calc(50% + var(--p) * 0.5);
+  width: calc(var(--p) * var(--cols));
+  height: calc(var(--p) * 1.28 * var(--rows));
+  transform: translate(-50%, -50%);
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--p));
+  grid-auto-rows: calc(var(--p) * 1.28);
+  place-items: center;
+}
+
+/* One template: a heading, three lines and a call-to-action block. */
+.page {
+  position: relative;
+  box-sizing: border-box;
+  width: calc(var(--p) * 0.9);
+  height: calc(var(--p) * 1.17);
+  border: 1px solid currentColor;
+  opacity: 0.5;
+}
+
+.page::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--p) * 0.063);
+  bottom: calc(var(--p) * 0.063);
+  width: 45%;
+  height: calc(var(--p) * 0.144);
+  background: currentColor;
+}
+
+.heading {
+  position: absolute;
+  left: calc(var(--p) * 0.063);
+  right: calc(var(--p) * 0.04);
+  top: calc(var(--p) * 0.055);
+  font-size: calc(var(--p) * 0.135);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  transition:
+    opacity 380ms linear,
+    transform 380ms var(--ease);
+  transition-delay: calc(var(--w) * 110ms);
+}
+
+.nl {
+  opacity: 0;
+  transform: translateY(40%);
+}
+
+.lines {
+  position: absolute;
+  left: calc(var(--p) * 0.063);
+  right: 24%;
+  top: 48%;
+  height: 19%;
+  border-top: 1px solid currentColor;
+  opacity: 0.5;
+}
+
+.lines::before,
+.lines::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  border-top: 1px solid currentColor;
+}
+
+.lines::before {
+  top: 50%;
+  width: 100%;
+}
+
+.lines::after {
+  top: 100%;
+  width: 62%;
+}
+
+/* Phase: the single template. The copies are not printed yet. */
+.stage[data-phase="template"] .page {
+  opacity: 0;
+  transform: translate(calc(var(--fx) * -35%), calc(var(--fy) * -35%));
+  transition:
+    opacity 180ms linear,
+    transform 0s linear 180ms;
+}
+
+/* Phase: copies print outwards, one after another. */
+.stage[data-phase="wall"] .page {
+  transition:
+    opacity 220ms linear,
+    transform 340ms var(--ease);
+  transition-delay: calc(var(--d) * 1ms);
+}
+
+/* Phase: back to English, in the same diagonal order. */
+.stage[data-phase="english"] .page {
+  transition: opacity 500ms linear;
+  transition-delay: calc(var(--w) * 110ms);
+}
+
+/* Phase: the wave has crossed. Dutch headings, brighter pages. */
+.stage[data-phase="dutch"] .page {
+  opacity: 0.92;
+  transition: opacity 500ms linear;
+  transition-delay: calc(var(--w) * 110ms);
+}
+
+.stage[data-phase="dutch"] .en,
+.stage[data-phase="path"] .en {
+  opacity: 0;
+  transform: translateY(-40%);
+}
+
+.stage[data-phase="dutch"] .nl,
+.stage[data-phase="path"] .nl {
+  opacity: 1;
+  transform: none;
+}
+
+/* The wave held half way, for a still. */
+.stage[data-freeze] .page[data-late] {
+  opacity: 0.5;
+}
+
+.stage[data-freeze] .page[data-late] .en {
+  opacity: 1;
+  transform: none;
+}
+
+.stage[data-freeze] .page[data-late] .nl {
+  opacity: 0;
+}
+
+/* Phase: the wall steps back and the pages on the path stay lit. */
+.stage[data-phase="path"] .page {
+  opacity: 0.3;
+  transition: opacity 600ms linear;
+}
+
+.stage[data-phase="path"] .page[data-role="first"],
+.stage[data-phase="path"] .page[data-role="second"] {
+  opacity: 1;
+}
+
+/* ---------- The path ---------- */
+
+.leg {
+  position: absolute;
+  background: currentColor;
+  transform: scale(0);
+  transition: transform 200ms linear;
+}
+
+.legA,
+.legC,
+.legD {
+  height: 1.5px;
+  margin-top: -0.75px;
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.legA {
+  left: calc(50% - var(--p) * 1.482);
+  top: calc(50% - var(--p) * 0.33);
+  width: calc(var(--p) * 0.482);
+}
+
+.legB {
+  left: calc(50% - var(--p));
+  top: calc(50% - var(--p) * 0.33);
+  width: 1.5px;
+  height: calc(var(--p) * 1.28);
+  margin-left: -0.75px;
+  transform-origin: center top;
+  transform: scaleY(0);
+}
+
+.legC {
+  left: calc(50% - var(--p));
+  top: calc(50% + var(--p) * 0.95);
+  width: calc(var(--p) * 0.113);
+}
+
+.legD {
+  left: calc(50% - var(--p) * 0.482);
+  top: calc(50% + var(--p) * 0.95);
+  width: calc(var(--p) * 0.502);
+}
+
+.stage[data-phase="path"] .leg {
+  transform: none;
+}
+
+.stage[data-phase="path"] .legA {
+  transition: transform 350ms linear 700ms;
+}
+
+.stage[data-phase="path"] .legB {
+  transition: transform 950ms linear 1050ms;
+}
+
+.stage[data-phase="path"] .legC {
+  transition: transform 80ms linear 2000ms;
+}
+
+.stage[data-phase="path"] .legD {
+  transition: transform 370ms linear 2380ms;
+}
+
+/* The visitor: a small square that walks the path and comes to rest on the button. */
+.visitor {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--p) * 0.1);
+  height: calc(var(--p) * 0.1);
+  margin: calc(var(--p) * -0.05);
+  background: currentColor;
+  opacity: 0;
+  transform: translate(calc(var(--p) * 0.2375), calc(var(--p) * 0.95));
+  transition: opacity 150ms linear;
+}
+
+.stage[data-phase="path"] .visitor {
+  opacity: 1;
+  animation: walk 2200ms linear 700ms backwards;
+}
+
+.stage[data-paused] .visitor {
+  animation-play-state: paused;
+}
+
+@keyframes walk {
+  0% {
+    opacity: 0;
+    transform: translate(calc(var(--p) * -1.482), calc(var(--p) * -0.33));
+  }
+  5% {
+    opacity: 1;
+  }
+  16% {
+    transform: translate(calc(var(--p) * -1), calc(var(--p) * -0.33));
+  }
+  59% {
+    transform: translate(calc(var(--p) * -1), calc(var(--p) * 0.95));
+  }
+  100% {
+    opacity: 1;
+    transform: translate(calc(var(--p) * 0.2375), calc(var(--p) * 0.95));
+  }
+}
+
+/* ---------- The page in focus: first the lone template, later the page that lifts forward ---------- */
+
+.focus {
+  position: absolute;
+  box-sizing: border-box;
+  container-type: inline-size;
+  aspect-ratio: 1 / 1.3;
+  /* In the wall: exactly over the middle page. */
+  left: calc(50% + var(--p) * 0.05);
+  top: calc(50% - var(--p) * 0.085);
+  width: calc(var(--p) * 0.9);
+  border: 1px solid var(--scene-fg);
+  background: var(--scene-bg);
+  color: var(--scene-fg);
+  opacity: 0;
+  transition:
+    left 600ms var(--ease),
+    top 600ms var(--ease),
+    width 600ms var(--ease),
+    opacity 150ms linear 600ms,
+    background-color 0s linear 750ms,
+    color 0s linear 750ms;
+}
+
+.stage[data-phase="template"] .focus {
+  left: calc(50% - var(--t) * 0.5);
+  top: calc(50% - var(--t) * 0.65);
+  width: var(--t);
+  opacity: 1;
+  transition:
+    left 500ms var(--ease),
+    top 500ms var(--ease),
+    width 500ms var(--ease),
+    opacity 150ms linear,
+    background-color 0s,
+    color 0s;
+}
+
+.stage[data-phase="path"] .focus {
+  left: calc(50% + var(--p) * 0.02);
+  top: calc(50% - var(--p) * 0.715);
+  width: calc(var(--p) * 1.45);
+  background: var(--scene-fg);
+  color: var(--scene-bg);
+  opacity: 1;
+  transition:
+    left 700ms var(--ease) 150ms,
+    top 700ms var(--ease) 150ms,
+    width 700ms var(--ease) 150ms,
+    opacity 150ms linear,
+    background-color 300ms linear,
+    color 300ms linear;
+}
+
+.focusHead {
+  position: absolute;
+  left: 7cqw;
+  right: 5cqw;
+  top: 6.5cqw;
+}
+
+.focusBar {
+  width: 62%;
+  height: 11cqw;
+  background: currentColor;
+  transition: opacity 200ms linear;
+}
+
+.focusTitle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 15cqw;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  opacity: 0;
+  transition: opacity 200ms linear;
+}
+
+.focusLines {
+  position: absolute;
+  left: 7cqw;
+  right: 24%;
+  top: 48%;
+  height: 19%;
+  border-top: 1px solid currentColor;
+  opacity: 0.5;
+}
+
+.focusLines::before,
+.focusLines::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  border-top: 1px solid currentColor;
+}
+
+.focusLines::before {
+  top: 50%;
+  width: 100%;
+}
+
+.focusLines::after {
+  top: 100%;
+  width: 62%;
+}
+
+.focusCta {
+  position: absolute;
+  left: 7cqw;
+  bottom: 7cqw;
+  width: 45%;
+  height: 16cqw;
+  background: var(--scene-fg);
+  color: var(--scene-bg);
+  overflow: hidden;
+  transition:
+    width 500ms var(--ease),
+    background-color 0s linear 750ms,
+    color 0s linear 750ms;
+}
+
+.focusCtaLabel {
+  display: block;
+  padding-left: 17cqw;
+  font-size: max(11px, 10.6cqw);
+  font-weight: 500;
+  line-height: 16cqw;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 200ms linear;
+}
+
+.stage[data-phase="path"] .focusBar {
+  opacity: 0;
+}
+
+.stage[data-phase="path"] .focusTitle {
+  opacity: 1;
+  transition-delay: 300ms;
+}
+
+.stage[data-phase="path"] .focusCta {
+  width: 86cqw;
+  background: var(--scene-bg);
+  color: var(--scene-fg);
+  transition:
+    width 600ms var(--ease) 300ms,
+    background-color 300ms linear,
+    color 300ms linear;
+}
+
+.stage[data-phase="path"] .focusCtaLabel {
+  opacity: 1;
+  transition-delay: 600ms;
+}
+
+/* Instrument labels naming the parts of the template. Shown only when it is large enough. */
+.part {
+  position: absolute;
+  left: 7cqw;
+  color: var(--scene-soft);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 150ms linear;
+}
+
+.partHeading {
+  top: 20cqw;
+}
+
+.partText {
+  top: calc(67% + 2.5cqw);
+}
+
+.partButton {
+  left: calc(45% + 10cqw);
+  bottom: 7cqw;
+  line-height: 16cqw;
+}
+
+@container (min-width: 150px) {
+  .stage[data-phase="template"] .part {
+    opacity: 1;
+    transition-delay: 350ms;
+  }
+}
+
+/* ---------- Language label ---------- */
+
+.lang {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 0.6em;
+  padding: 3px 7px;
+  border: 1px solid var(--scene-line);
+  background: var(--scene-bg);
+  color: var(--scene-fg);
+}
+
+.lang span {
+  opacity: 0.35;
+  transition: opacity 300ms linear 900ms;
+}
+
+.lang span[data-on] {
+  opacity: 1;
+}
+
+/* ---------- Stills: thumb and reduced motion ---------- */
+
+.stage[data-still] *,
+.stage[data-still] *::before,
+.stage[data-still] *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage *,
+  .stage *::before,
+  .stage *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

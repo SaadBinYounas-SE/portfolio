@@ -6,13 +6,13 @@ import { about, education, experience, profile, skillGroups } from "@/data/profi
 
 export const metadata: Metadata = {
   title: "About",
-  description: about.paragraphs[0],
+  description: profile.description,
 };
 
 export default function AboutPage() {
   return (
     <>
-      <PageIntro title="About" lead={about.heading.replace(" — ", ", ")} />
+      <PageIntro title="About" lead={profile.tagline} />
 
       {/* story */}
       <section aria-label="Background" className="gutter grid gap-x-10 gap-y-12 bg-snow pb-20 md:pb-28 lg:grid-cols-12">
@@ -28,14 +28,17 @@ export default function AboutPage() {
           </a>
         </div>
 
-        <dl className="self-start border-b border-ink/30 lg:col-span-4 lg:col-start-9">
-          {about.stats.map((s) => (
-            <div key={s.label} className="flex items-baseline justify-between gap-6 border-t border-ink/30 py-4">
-              <dd className="order-1 text-[2.75rem] font-medium leading-none tracking-[-0.04em]">{s.value}</dd>
-              <dt className="order-2 max-w-[20ch] text-right text-[0.9375rem] leading-snug">{s.label}</dt>
-            </div>
-          ))}
-        </dl>
+        <div className="self-start lg:col-span-4 lg:col-start-9">
+          <h2 className="data text-ink/70">Build, launch, grow</h2>
+          <dl className="mt-3 border-b border-ink/30">
+            {about.pillars.map((p) => (
+              <div key={p.title} className="border-t border-ink/30 py-4">
+                <dt className="text-[1.75rem] font-medium leading-none tracking-[-0.03em]">{p.title}</dt>
+                <dd className="mt-2 text-[0.9375rem] leading-snug">{p.detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </section>
 
       {/* experience */}
@@ -52,7 +55,7 @@ export default function AboutPage() {
                   {job.period}
                 </p>
                 <p>{job.location}</p>
-                <p>{job.meta}</p>
+                {job.note && <p className="normal-case">{job.note}</p>}
               </div>
               <div className="lg:col-span-9">
                 <h3 className="text-[clamp(1.75rem,3.2vw,3rem)] font-medium leading-[1.02] tracking-[-0.035em]">{job.role}</h3>
@@ -89,7 +92,7 @@ export default function AboutPage() {
             <div key={g.title} className="gutter grid gap-x-10 gap-y-4 border-t border-ink/25 py-7 lg:grid-cols-12">
               <dt className="lg:col-span-3">
                 <span className="block text-xl font-medium tracking-[-0.02em]">{g.title}</span>
-                <span className="mt-1 block text-[0.9375rem] text-rock">{g.blurb}</span>
+                <span className="mt-1 block text-[0.9375rem] text-ink/70">{g.blurb}</span>
               </dt>
               <dd className="lg:col-span-9">
                 <ul className="flex flex-wrap gap-2">
@@ -115,13 +118,13 @@ export default function AboutPage() {
         <ul className="pb-16 md:pb-24">
           {education.map((e) => (
             <li key={e.school} className="gutter grid gap-x-10 gap-y-4 border-t border-ink/30 py-9 lg:grid-cols-12">
-              <div className="data space-y-1 text-rock lg:col-span-3">
+              <div className="data space-y-1 text-ink/70 lg:col-span-3">
                 <p className="text-ink">{e.period}</p>
                 <p>{e.location}</p>
               </div>
               <div className="lg:col-span-9">
                 <h3 className="text-[clamp(1.75rem,3.2vw,3rem)] font-medium leading-[1.02] tracking-[-0.035em]">{e.degree}</h3>
-                <p className="mt-2 text-xl font-medium tracking-[-0.015em] text-rock">{e.school}</p>
+                <p className="mt-2 text-xl font-medium tracking-[-0.015em] text-ink/70">{e.school}</p>
                 <p className="mt-5 max-w-[66ch]">{e.summary}</p>
                 <details className="group mt-5">
                   <summary className="inline-flex cursor-pointer list-none items-center gap-2 font-medium [&::-webkit-details-marker]:hidden">

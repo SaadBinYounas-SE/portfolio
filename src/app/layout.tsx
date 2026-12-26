@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import ContactBlock from "@/components/ContactBlock";
 import Footer from "@/components/Footer";
 import Motion from "@/components/Motion";
+import { profile } from "@/data/profile";
 import "./globals.css";
 
 const grotesk = localFont({
@@ -20,17 +21,18 @@ const martian = localFont({
   display: "swap",
 });
 
-const title = "Saad Bin Younas — Full-Stack & Automation Engineer";
-const description =
-  "Software engineer working across full-stack development, automation engineering, and AI integrations — owning systems end-to-end, from database architecture and design documentation through production code, deployment, and team review.";
+const title = profile.siteTitle;
+const description = profile.description;
 
 export const metadata: Metadata = {
-  title: { default: title, template: "%s — Saad Bin Younas" },
+  title: { default: title, template: "%s | Saad Bin Younas" },
   description,
   keywords: [
     "Saad Bin Younas",
+    "Growth Engineer",
     "Full-Stack Engineer",
-    "Automation Engineer",
+    "Programmatic SEO",
+    "Next.js",
     "React",
     "NestJS",
     "TypeScript",
@@ -43,8 +45,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title,
-    description:
-      "I own systems end-to-end — from database architecture and design docs to production code, deployment, and team review.",
+    description,
     type: "website",
     locale: "en_US",
   },

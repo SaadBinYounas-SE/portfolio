@@ -2,12 +2,12 @@
 
 import { usePathname } from "next/navigation";
 import { useId, useState, type FormEvent } from "react";
-import { getProject, profile, splitTitle, WEB3FORMS_ACCESS_KEY } from "@/data/profile";
+import { contact, getProject, profile, WEB3FORMS_ACCESS_KEY } from "@/data/profile";
 import Arrow from "./Arrow";
 
 type Status = "idle" | "sending" | "sent" | "failed";
 
-const topics = ["A new project", "A role on your team", "Automation or AI", "Something else"] as const;
+const topics = contact.topics;
 
 /**
  * The red block every page ends with. It is rendered once, in the root layout,
@@ -18,7 +18,7 @@ export default function ContactBlock() {
   const pathname = usePathname();
   const uid = useId();
   const project = pathname.startsWith("/work/") ? getProject(pathname.split("/")[2] ?? "") : undefined;
-  const projectName = project ? splitTitle(project.title)[0] : null;
+  const projectName = project ? project.name : null;
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -39,8 +39,8 @@ export default function ContactBlock() {
       data.append("topic", topic);
       data.append("message", message);
       data.append("sent_from", pathname);
-      data.append("subject", `${topic} — ${name} (portfolio)`);
-      data.append("from_name", "Saad Bin Younas — Portfolio");
+      data.append("subject", `${topic}: ${name} (portfolio)`);
+      data.append("from_name", "Saad Bin Younas, Portfolio");
       data.append("botcheck", "");
       const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: data });
       const json = await res.json();
@@ -64,7 +64,7 @@ export default function ContactBlock() {
           <p className="mt-8 max-w-[34ch] text-[1.375rem] font-medium leading-[1.25] tracking-[-0.015em] md:text-[1.625rem]">
             {projectName
               ? `Planning something like ${projectName}? Tell me where it stands and what it needs to do.`
-              : "A platform to build, a workflow to automate, or a seat to fill on your team. Tell me what you need."}
+              : contact.lead}
           </p>
 
           <dl className="mt-12 max-w-md border-t border-ink/40 text-[0.9375rem]">

@@ -50,7 +50,13 @@ export default function StatusPanel() {
       <div className="relative pl-5">
         {/* bracket down the side of the readout */}
         <span aria-hidden className="absolute inset-y-0 left-0 w-2 border-y border-l border-mist/70" />
-        <p className="sr-only">Recent outcomes from the projects below</p>
+        <ul className="sr-only">
+          {runLog.map((r) => (
+            <li key={r.job}>
+              {r.job}: {r.result}
+            </li>
+          ))}
+        </ul>
         <ul aria-hidden className="data flex min-h-[5.25rem] flex-col justify-end text-mist">
           {visible.map((n, i) => {
             const r = runLog[n % runLog.length];
@@ -58,10 +64,10 @@ export default function StatusPanel() {
             return (
               <li
                 key={n}
-                className={`grid grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_auto] gap-3 py-[0.15rem] ${newest ? "text-snow [animation:reveal_.7s_steps(22)_both]" : ""}`}
+                className={`grid grid-cols-[minmax(0,1fr)_auto_auto] gap-x-3 py-[0.15rem] ${newest ? "text-snow [animation:reveal_.7s_steps(22)_both]" : ""}`}
               >
                 <span className="truncate">&gt; {r.job}</span>
-                <span className="truncate">{r.result}</span>
+                <span className="whitespace-nowrap">{r.result}</span>
                 <span>ok</span>
               </li>
             );

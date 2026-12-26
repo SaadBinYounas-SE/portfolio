@@ -19,6 +19,7 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const lastY = useRef(0);
   const firstLink = useRef<HTMLAnchorElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -37,7 +38,11 @@ export default function Header() {
     if (!open) return;
     document.body.style.overflow = "hidden";
     firstLink.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      menuButton.current?.focus();
+    };
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
@@ -87,13 +92,14 @@ export default function Header() {
             <a
               href="#contact"
               onClick={() => setOpen(false)}
-              className="group flex h-9 items-center gap-2 bg-jacket px-3.5 text-[0.9375rem] font-medium text-ink transition-colors duration-300 hover:bg-snow"
+              className={`group flex h-9 items-center gap-2 bg-jacket px-3.5 text-[0.9375rem] font-medium text-ink transition-colors duration-300 hover:bg-snow ${dark ? "focus-visible:outline-snow" : ""}`}
             >
               Contact
               <Arrow className="hidden h-3.5 w-3.5 rotate-90 transition-transform duration-300 ease-out-expo group-hover:translate-y-0.5 sm:block" />
             </a>
 
             <button
+              ref={menuButton}
               type="button"
               className="flex h-9 items-center gap-2.5 md:hidden"
               aria-expanded={open}

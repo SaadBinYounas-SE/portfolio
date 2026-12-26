@@ -1,0 +1,553 @@
+/* The stage is a size container, so everything inside can be sized from the scene's own box. */
+.stage {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+
+.overlay {
+  pointer-events: none;
+}
+
+.layout {
+  --pad: clamp(10px, 3cqmin, 40px);
+  --fs: clamp(9px, 1.7cqh, 13px);
+  --names-w: calc(var(--fs) * 8.4);
+  --months-h: calc(var(--fs) * 1.9);
+  --foot-h: 0px;
+  --side-w: 0px;
+  --col: 260ms;
+  position: absolute;
+  inset: 0;
+  padding: var(--pad);
+  display: grid;
+  grid-template-columns: var(--side-w) var(--names-w) minmax(0, 1fr);
+  grid-template-rows: var(--months-h) minmax(0, 1fr) var(--foot-h);
+  grid-template-areas:
+    "side . months"
+    "side names plot"
+    "foot foot foot";
+}
+
+.layout[data-mode="card"] {
+  --foot-h: calc(var(--fs) * 2.4);
+}
+
+.layout[data-mode="chapter"] {
+  --foot-h: clamp(30px, 11cqh, 110px);
+}
+
+.layout[data-mode="hero"] {
+  --foot-h: calc(var(--fs) * 4.8);
+}
+
+/* Labels */
+
+.months {
+  grid-area: months;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  transition: opacity 0.3s;
+}
+
+.names {
+  grid-area: names;
+  display: grid;
+  grid-template-rows: repeat(15, minmax(0, 1fr));
+  transition: opacity 0.3s;
+}
+
+.month,
+.name {
+  font-family: var(--font-mono);
+  font-size: var(--fs);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--scene-soft);
+  white-space: nowrap;
+}
+
+.month {
+  text-align: center;
+}
+
+.name {
+  align-self: center;
+  text-align: right;
+  padding-right: 0.9em;
+}
+
+.on {
+  color: var(--scene-fg);
+}
+
+.layout[data-view="pages"] .months,
+.layout[data-view="pages"] .names {
+  opacity: 0;
+}
+
+/* The cloth */
+
+.plot {
+  grid-area: plot;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.gap {
+  stroke: var(--scene-bg);
+  stroke-width: 3px;
+}
+
+.rule {
+  stroke: var(--scene-line);
+  stroke-width: 1px;
+}
+
+.layout[data-view="partial"] .late {
+  opacity: 0;
+}
+
+.layout[data-view="once"] .cell {
+  animation: cellIn 0.28s ease-out both;
+  animation-delay: var(--d);
+}
+
+.layout[data-view="loop"] .cell {
+  animation: cellLoop 9s linear infinite both;
+  animation-delay: var(--d);
+}
+
+.layout[data-view="once"] .month:not(.on) {
+  animation: monthOnce 0.6s linear both;
+  animation-delay: var(--d);
+}
+
+.layout[data-view="loop"] .month:not(.on) {
+  animation: monthLoop 9s linear infinite both;
+  animation-delay: var(--d);
+}
+
+.layout[data-view="idle"] .month:not(.on) {
+  animation: monthLoop 12s linear infinite both;
+  animation-delay: var(--di);
+}
+
+/* The year: one thin line that crosses from January to December. */
+.bar {
+  position: absolute;
+  top: calc(var(--months-h) * -0.4);
+  bottom: 0;
+  left: -1px;
+  width: 100%;
+  border-left: 2px solid var(--scene-fg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.layout[data-view="partial"] .bar {
+  opacity: 1;
+  transform: translateX(66.6667%);
+}
+
+.layout[data-view="once"] .bar {
+  animation: barOnce calc(var(--col) * 12) linear both;
+}
+
+.layout[data-view="loop"] .bar {
+  animation: barLoop 9s linear infinite both;
+}
+
+.layout[data-view="idle"] .bar {
+  animation: barIdle 12s linear infinite both;
+}
+
+.layout[data-run="0"] .cell,
+.layout[data-run="0"] .month,
+.layout[data-run="0"] .bar {
+  animation-play-state: paused;
+}
+
+@keyframes cellIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cellLoop {
+  0% {
+    opacity: 0;
+  }
+  2.5% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  92.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes monthOnce {
+  0% {
+    color: var(--scene-soft);
+  }
+  15% {
+    color: var(--scene-fg);
+  }
+  100% {
+    color: var(--scene-soft);
+  }
+}
+
+@keyframes monthLoop {
+  0% {
+    color: var(--scene-soft);
+  }
+  1% {
+    color: var(--scene-fg);
+  }
+  6% {
+    color: var(--scene-soft);
+  }
+  100% {
+    color: var(--scene-soft);
+  }
+}
+
+@keyframes barOnce {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(100%);
+  }
+}
+
+/* 12 columns at 260ms is 3.12s, which is 34.67% of 9s. */
+@keyframes barLoop {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  34.67% {
+    opacity: 1;
+    transform: translateX(100%);
+  }
+  35% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+/* A quiet pass every 12s: 4.68s to cross, which is 390ms a month. */
+@keyframes barIdle {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  59.9% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  60% {
+    opacity: 0.55;
+    transform: translateX(0);
+  }
+  99% {
+    opacity: 0.55;
+    transform: translateX(100%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+/* Chapter 1: the empty grid and its one question. */
+
+.q {
+  position: absolute;
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+
+.layout[data-view="empty"] .q {
+  opacity: 1;
+}
+
+.qCell {
+  outline: 2px solid var(--scene-fg);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(10px, 4cqh, 40px);
+  line-height: 1;
+}
+
+.qH {
+  left: 0;
+  border-top: 1px solid var(--scene-fg);
+}
+
+.qV {
+  top: 0;
+  border-left: 1px solid var(--scene-fg);
+}
+
+/* Chapter 3: the cloth comes apart into pages, 13 across and 16 down. */
+
+.pages {
+  transform-origin: 100% 100%;
+  animation: pagesIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.page {
+  stroke: var(--scene-fg);
+  stroke-width: 1px;
+}
+
+.hub {
+  animation: cellIn 0.45s ease-out 0.4s both;
+}
+
+@keyframes pagesIn {
+  from {
+    transform: scale(1.08333, 1.06667);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* Foot: legend or caption */
+
+.foot {
+  grid-area: foot;
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+}
+
+.caption {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  animation: cellIn 0.4s ease-out both;
+}
+
+.question {
+  font-size: clamp(14px, 3.6cqmin, 32px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.count {
+  font-size: clamp(22px, 9cqh, 84px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 0.82;
+}
+
+.unit {
+  font-family: var(--font-mono);
+  font-size: clamp(9px, 1.6cqmin, 13px);
+  text-transform: uppercase;
+  color: var(--scene-soft);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em 1.4em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: var(--fs);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--scene-soft);
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  white-space: nowrap;
+}
+
+.legendOn {
+  color: var(--scene-fg);
+}
+
+.swatch {
+  display: block;
+  width: 1.7em;
+  height: 1.15em;
+  flex: none;
+  color: var(--scene-fg);
+  outline: 1px solid currentColor;
+  outline-offset: -1px;
+}
+
+/* Hero: the answer in words, and the grid you can point at. */
+
+.panel {
+  grid-area: foot;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.7em;
+  min-width: 0;
+  font-size: var(--fs);
+}
+
+.answer {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(13px, 1.35em, 17px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.hit {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: repeat(15, minmax(0, 1fr));
+  pointer-events: auto;
+  cursor: crosshair;
+  touch-action: manipulation;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hit:focus-visible {
+  outline: 2px solid var(--scene-fg);
+  outline-offset: 5px;
+}
+
+.hitRow {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  min-height: 0;
+}
+
+.hitCell {
+  min-width: 0;
+}
+
+/* A double ring, so the marked cell shows on solid, hatched and empty cells alike. */
+.hitOn {
+  position: relative;
+  z-index: 1;
+  border: 2px solid var(--scene-bg);
+  outline: 2px solid var(--scene-fg);
+}
+
+.hit:focus-visible .hitOn {
+  outline-width: 4px;
+}
+
+/* Names need about 14px a row. Below that only five are kept, so the cloth still says what it is. */
+@container (max-height: 269px) or (max-width: 339px) {
+  .name:not(.keep) {
+    visibility: hidden;
+  }
+}
+
+/* Pinned chapter panel: the site header can cover the top 56px, so nothing essential sits there. */
+@container (min-height: 600px) {
+  .layout[data-mode="chapter"] {
+    padding-top: max(var(--pad), 72px);
+    padding-bottom: max(var(--pad), 44px);
+  }
+}
+
+/* Larger hatching on larger cloths. */
+@container (min-width: 700px) and (min-height: 480px) {
+  .v2 {
+    fill: var(--hatch-dense-lg);
+  }
+
+  .v1 {
+    fill: var(--hatch-light-lg);
+  }
+}
+
+/* Wide hero: the answer moves to its own column, in big type. */
+@container (min-aspect-ratio: 3 / 2) and (min-width: 700px) {
+  .layout[data-mode="hero"] {
+    --side-w: 30cqw;
+    --foot-h: 0px;
+  }
+
+  .layout[data-mode="hero"] .panel {
+    grid-area: side;
+    padding-right: calc(var(--pad) * 1.5);
+    gap: clamp(14px, 2.4cqh, 28px);
+  }
+
+  .layout[data-mode="hero"] .answer {
+    font-size: clamp(22px, 3.3cqw, 60px);
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+
+  .layout[data-mode="hero"] .verdict {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell,
+  .month,
+  .bar,
+  .pages,
+  .hub,
+  .caption {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .q,
+  .months,
+  .names {
+    transition: none;
+  }
+}

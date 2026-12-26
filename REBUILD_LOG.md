@@ -121,3 +121,49 @@ Rebuild complete on 16 Nov 2026. Anything after this is iteration.
   (`params` is a Promise, `next/image` uses `preload` not `priority`).
 - Commands: `npm run dev` (port 3001), `npm run build`, `npm run lint`.
 - The contact form posts to Web3Forms with the key in `profile.ts` (same as the old site).
+
+---
+
+# Growth Engineer rebuild (branch `growth-engineer`)
+
+Started 25 Dec 2026. The site moves from "Full/Stack Engineer" to "Growth / Engineer": eight projects,
+each with its own animated scene and a chaptered case study. The shell (header, hero composition,
+mountain section, red contact block, fonts, palette) is unchanged. Nothing on this branch is pushed.
+
+## Rules that still apply
+
+- Red (`jacket`) means contact only. No scene uses it. BrandLift is the only scene with other colours.
+- No em dashes in visible text. Copy comes from `src/data/profile.ts`.
+- Do not submit the contact form (it sends real email). Do not push, deploy or merge.
+
+## How it is built
+
+- `src/data/profile.ts`: `Project` now has `name`, `kind`, `line`, `size`, `ground`, `chapters`, `numbers`, `status`.
+- `src/projects/<slug>/Scene.tsx`: one scene per project, all with `SceneProps` (`mode`: card, hero, chapter, thumb; `step`).
+- `src/projects/index.ts`: registry (`scenes`, and `extras` for blocks shown after the chapters, e.g. Sidago's `Compare`).
+- `src/projects/_shared/`: `SceneFrame`, `useSceneView` / `useReducedMotion`, ground colours.
+- `src/components/Story.tsx`: pinned scene + scrolling chapters on desktop, one still per chapter on phones.
+- `src/components/NumbersStrip.tsx`: six figures under the hero.
+- `next.config.ts`: four permanent redirects from old project URLs.
+- Resume: `public/Saad-Bin-Younas-Resume.pdf` replaced with the "Growth Engineer" version.
+
+## Status
+
+- [x] Phase 1. Foundation: data model, scene contract with placeholders, pages, copy, redirects, resume. Lint and build clean.
+- [x] Phase 2. Eight real scenes, one per project folder (built in parallel).
+- [x] Phase 3. Integration: wire scenes, delete `ProjectDiagram.tsx`, lint, build, look at every page.
+- [x] Phase 4. Independent art-direction and quality review, one round of fixes (Prospect Engine and Sidago CRM reworked; smaller fixes to the other six scenes and to shared components).
+- [x] Phase 5. Dev server on port 3001, final check of all routes.
+
+Next: Saad reviews on localhost. Nothing is pushed, merged or deployed. Known leftovers: `text-rock` labels on `ice` in a few scenes are below 4.5:1 contrast; the hero portrait preload warning in dev; reduced motion was checked in code, not rendered.
+
+## Copy pass, 26 Dec 2026 (Saad's review notes)
+
+- Numbers strip now uses figures Saad gave: 1M+ leads, 44K impressions in a month, 15+ languages, 6 brands, 100+ automations, 15+ products.
+- Sidago CRM: chapters and the before-and-after table made high level (no table, field or route counts). Numbers are 1M+ leads and 3 to 6 brands.
+- `numbers` may be empty; the case study then skips "In numbers" (BrandLift AI, ShiftGrit, EasyRozee).
+- CityTown, PSEO.nl and MonthWiseTravel are framed as programmatic SEO work. PSEO.nl: 15+ languages, 10+ free tools, no "Pre-launch".
+- ShiftGrit described as a whole front-desk system, not only a voice agent.
+- Growth Engineer experience: generic bullets, no project names, Jul 2026 to present, SEO tools in the stack.
+- "Built with" is now a large tile grid on every case study.
+- To confirm with Saad: the Growth Engineer start (Jul 2026) overlaps the Automaxion end date (Nov 2026); Freshdesk in the ShiftGrit stack.

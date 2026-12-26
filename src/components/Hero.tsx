@@ -1,6 +1,6 @@
 import Image from "next/image";
 import portrait from "@/assets/portrait.png";
-import { about, experience, profile } from "@/data/profile";
+import { profile } from "@/data/profile";
 import Arrow from "./Arrow";
 import Brackets from "./Brackets";
 import LocalTime from "./LocalTime";
@@ -12,8 +12,6 @@ import StatusPanel from "./StatusPanel";
  * rather than framed by it, and it stands across the seam between two blocks.
  */
 export default function Hero() {
-  const current = experience.find((e) => e.current) ?? experience[0];
-
   return (
     <section className="grid lg:h-dvh lg:max-h-[1080px] lg:min-h-[700px] lg:grid-cols-[minmax(0,1fr)_minmax(19rem,24.5%)]">
       {/* ---------------- left: headline + portrait ---------------- */}
@@ -22,7 +20,7 @@ export default function Hero() {
           <h1 className="display text-[clamp(3.5rem,17.5vw,7rem)] lg:text-[clamp(5rem,min(9.9vw,20vh),13.5rem)]">
             <span className="line-mask">
               <span className="block animate-rise">
-                Full<span className="mx-[-0.02em] inline-block font-light">/</span>Stack
+                Growth<span className="ml-[-0.02em] inline-block font-light">/</span>
               </span>
             </span>
             <span className="line-mask">
@@ -42,7 +40,7 @@ export default function Hero() {
             <div>
               <dt className="data text-rock">Currently</dt>
               <dd className="mt-1 font-medium">
-                {current.role.replace(" & ", " and ")}, {current.company}
+                {profile.currently}
               </dd>
             </div>
             <div>
@@ -78,7 +76,7 @@ export default function Hero() {
       <div className="flex flex-col">
         <div className="bg-ice px-[var(--gutter)] pb-8 pt-8 lg:px-9 lg:pb-[3.4vh] lg:pt-[max(7.5rem,15.5vh)]">
           <p className="max-w-[20ch] text-[1.5rem] font-medium leading-[1.12] tracking-[-0.025em] lg:text-[clamp(1.25rem,1.72vw,1.75rem)]">
-            {about.heading.replace(" — ", ", ")}
+            {profile.statement}
           </p>
         </div>
 

@@ -5,7 +5,7 @@ import { profile } from "@/data/profile";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Start a conversation with Saad Bin Younas about a platform, an automation pipeline or a role on your team.",
+  description: "Start a conversation with Saad Bin Younas about a product to build, one to grow, or a role on your team.",
 };
 
 export default function ContactPage() {
