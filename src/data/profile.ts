@@ -42,10 +42,10 @@ export const WEB3FORMS_ACCESS_KEY: string = "f7247774-8772-48eb-9ed7-385356e286a
 /* ------------------------------------------------------------------ */
 
 export const numbers = [
-  { value: "2,800+", label: "search pages built" },
-  { value: "500+", label: "pages indexed by Google" },
-  { value: "30 days", label: "from first sprint to live product" },
-  { value: "36K", label: "sales leads run on one platform" },
+  { value: "1M+", label: "sales leads managed on one platform" },
+  { value: "44K", label: "search impressions in a month, on one site" },
+  { value: "15+", label: "languages on one website" },
+  { value: "6", label: "brands running on one sales platform" },
   { value: "100+", label: "production automations" },
   { value: "15+", label: "products shipped" },
 ] as const;
@@ -89,16 +89,16 @@ export const experience: Experience[] = [
     role: "Growth Engineer",
     company: "PSEO Agency",
     location: "Netherlands, remote",
-    period: "Nov 2026 – Present",
-    note: "Began as a contract project, Sep – Oct 2026",
+    period: "Jul 2026 – Present",
     current: true,
     bullets: [
-      "Took CityTown, a US cost-of-living platform, from concept to launch in a 30-day build: 2,636 pages covering 179 cities and 40 jobs.",
-      "Managed its staged release in search; indexed pages rose from 3 to 341 in 18 days.",
-      "Lead development of the agency’s new website in English and Dutch, now in pre-launch.",
+      "Plan, build and grow search-led products: directories, data sites and marketing websites that earn their audience from Google.",
+      "Run programmatic SEO end to end: keyword research, page templates, structured data, internal linking and staged releases.",
+      "Build and maintain a multilingual agency website in 15+ languages, with free tools that turn visitors into sign-ups.",
+      "Track every release in Google Search Console, GA4 and Ahrefs, then change what the numbers say isn’t working.",
       "Set up analytics and conversion tracking so product decisions rest on real visitor data.",
     ],
-    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "GA4"],
+    tech: ["Programmatic SEO", "Google Search Console", "GA4", "Ahrefs", "Structured data", "Next.js", "React", "TypeScript", "Supabase"],
   },
   {
     role: "Full-Stack Engineer, previously Automation Engineer",
@@ -106,8 +106,8 @@ export const experience: Experience[] = [
     location: "Lahore",
     period: "Aug 2025 – Nov 2026",
     bullets: [
-      "Architected and led development of Sidago CRM, the web application that runs daily sales operations for a US telesales group with three brands and 36K leads.",
-      "Ran its Airtable predecessor first. When that reached the platform’s limits, designed the replacement and migrated about 700K rows in stages.",
+      "Architected and led development of Sidago CRM, the web application that runs daily sales operations for a US telesales group. It launched with three brands, grew to six and carries around a million leads.",
+      "Ran its Airtable predecessor first. When that reached the platform’s limits, designed the replacement and moved the data across in stages.",
       "Conceived and built BrandLift AI, which turns a website address into a moodboard and a month of scheduled, on-brand social posts.",
       "Engineered 100+ production automations across Airtable, n8n and Make.com.",
       "Created an AI voice agent that books therapy appointments by phone and follows up on four channels.",
@@ -345,11 +345,11 @@ export const projects: Project[] = [
     chapters: [
       {
         title: "The floor.",
-        body: "Three sales brands worked tens of thousands of leads from one Airtable base. I owned it alone: 16 tables, 489 fields and more than 40 custom automations. They assigned leads, handled call results, moved hot leads forward, scored the leaderboard and checked phone numbers and emails.",
+        body: "A US telesales group ran its whole sales floor from one no-code base: several brands, a fast-growing pool of leads and dozens of automations doing the daily work. I ran that system day to day, so I knew exactly where it held and where it strained.",
       },
       {
         title: "The ceiling.",
-        body: "The business kept growing and the platform didn’t. Automations pressed against its limits, so I moved the heaviest work to a separate n8n server. That bought time, and it also showed what the next system had to do.",
+        body: "The business kept growing and the platform didn’t. Automations pressed against its limits, so I moved the heaviest work off the platform. That bought time, and it also showed what the next system had to do.",
       },
       {
         title: "The rebuild.",
@@ -357,20 +357,18 @@ export const projects: Project[] = [
       },
       {
         title: "The move.",
-        body: "You can’t close a sales floor to change its engine. About 700K rows were cleaned, de-duplicated and carried across in stages, with rehearsals before the real run.",
+        body: "You can’t close a sales floor to change its engine. The data was cleaned, de-duplicated and carried across in stages, with rehearsals before the real run.",
       },
       {
         title: "What changed.",
-        body: "Slow work now waits in a queue instead of blocking the agent. The sales team works in software shaped around its day, with room to add more.",
+        body: "Slow work now waits in a queue instead of blocking the agent. The platform launched with three brands and grew to six, with a seventh on the way, and it now carries around a million leads.",
       },
     ],
     numbers: [
-      { value: "36K", label: "leads" },
-      { value: "3", label: "brands" },
-      { value: "~700K", label: "rows migrated" },
-      { value: "97", label: "API routes" },
+      { value: "1M+", label: "leads managed" },
+      { value: "3 to 6", label: "brands since launch" },
     ],
-    tech: ["NestJS", "React", "TypeScript", "PostgreSQL", "RabbitMQ", "Drizzle ORM", "Supabase", "Airtable", "N8N"],
+    tech: ["NestJS", "React", "TypeScript", "PostgreSQL", "RabbitMQ", "Drizzle ORM", "Supabase", "Vite", "TanStack Query", "Socket.IO", "Nginx", "Airtable", "N8N"],
   },
   {
     index: "02",
@@ -405,12 +403,7 @@ export const projects: Project[] = [
         body: "When a post is due, BrandLift asks first. The owner can approve it, or describe a change in plain words and get a new version. Approved posts go out to the connected social accounts.",
       },
     ],
-    numbers: [
-      { value: "1", label: "web address in" },
-      { value: "1 month", label: "of content out" },
-      { value: "2", label: "formats, posts and reels" },
-      { value: "0", label: "posts without approval" },
-    ],
+    numbers: [],
     tech: ["Python", "React", "Web scraping", "Language models", "Image and video generation"],
   },
   {
@@ -418,24 +411,24 @@ export const projects: Project[] = [
     slug: "citytown",
     name: "CityTown",
     kind: "US Cost-of-Living Platform",
-    category: "Growth and data product",
+    category: "Programmatic SEO product",
     year: "2026",
     role: "Growth Engineer",
     size: "large",
     ground: "ice",
-    line: "Shows what a paycheck is really worth across US cities, and earns its audience through search.",
+    line: "A US cost-of-living site built for search. Thousands of pages answer real questions, earn their traffic from Google and turn that traffic into revenue.",
     chapters: [
       {
-        title: "The question.",
-        body: "A salary says very little on its own. The same job pays differently in Austin and New York, and tax, rent and groceries change with it. I shaped the product around one question: what do you keep?",
+        title: "The goal.",
+        body: "CityTown was built as a search business. The plan was simple: answer a question people type into Google every day, earn the traffic, and let that traffic pay for the site.",
       },
       {
         title: "The idea.",
-        body: "Pick a job and a city. The page takes away tax, rent and everyday costs until one number is left. Every figure traces back to public US government data.",
+        body: "The question is what a paycheck is really worth. Pick a job and a city, and the page takes away tax, rent and everyday costs until one number is left. One template, fed with public US government data, produces a page for every job and city people search for.",
       },
       {
-        title: "What changed.",
-        body: "The product went from first sprint to launch in 30 days. Pages were then released in stages, tracked in search and improved on what the data showed. In 18 days, indexed pages went from 3 to 341.",
+        title: "What search did.",
+        body: "The product went from first sprint to launch in 30 days. Pages were released in stages, tracked in Google Search Console and improved on what the data showed. In 18 days, indexed pages went from 3 to 341.",
       },
     ],
     numbers: [
@@ -444,7 +437,7 @@ export const projects: Project[] = [
       { value: "40", label: "jobs" },
       { value: "3 to 341", label: "indexed pages in 18 days" },
     ],
-    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GA4"],
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Google Search Console", "GA4", "Structured data"],
     links: [{ label: "citytown.info", href: "https://citytown.info" }],
   },
   {
@@ -452,65 +445,61 @@ export const projects: Project[] = [
     slug: "pseo-nl",
     name: "PSEO.nl",
     kind: "Agency Growth Website",
-    category: "Growth website",
+    category: "Programmatic SEO project",
     year: "2026",
     role: "Growth Engineer",
-    status: "Pre-launch",
     size: "large",
     ground: "ink",
-    line: "A new home for a Dutch programmatic SEO agency, designed to turn visitors into sign-ups.",
+    line: "A programmatic SEO site for a Dutch agency, built as a funnel. Search brings visitors in, free tools let them test-drive the product, and sign-up is one step away.",
     chapters: [
       {
         title: "The brief.",
-        body: "An agency that grows other companies’ websites needs its own to prove the point. It had to explain the services, show the product and give visitors a reason to start.",
+        body: "An agency that sells programmatic SEO needs its own site to prove the method. It had to rank for what the agency offers, explain the services and give visitors a reason to start.",
       },
       {
         title: "The idea.",
-        body: "Build one clear path, then repeat it well. A small set of page templates carries services, industries, countries and Dutch cities, in two languages. Free tools give visitors something useful before they sign up. I led development, working from the art director’s designs.",
+        body: "Build the site the way the agency builds for its clients. A small set of page templates carries services, industries, countries and cities across 15+ languages, so every page answers a real search. I led development, working from the art director’s designs.",
       },
       {
-        title: "Where it stands.",
-        body: "More than 80 service and market pages, 118 help articles and 8 free tools now sit in one journey. The site is in pre-launch. Once it is live, the next job is to watch what visitors do and improve it.",
+        title: "The funnel.",
+        body: "Search brings the visitor in. Clear navigation shows the services, a free tool gives them something useful straight away, and sign-up is one step from there. More than 80 service and market pages, 118 help articles and 10+ free tools all lead to the same place.",
       },
     ],
     numbers: [
+      { value: "15+", label: "languages" },
+      { value: "10+", label: "free tools" },
       { value: "80+", label: "service and market pages" },
       { value: "118", label: "help articles" },
-      { value: "8", label: "free tools" },
-      { value: "2", label: "languages" },
     ],
-    tech: ["Next.js", "React", "TypeScript", "Supabase"],
+    tech: ["Next.js", "React", "TypeScript", "Supabase", "Programmatic SEO", "Structured data", "Google Search Console"],
   },
   {
     index: "05",
     slug: "shiftgrit",
     name: "ShiftGrit",
     kind: "AI Medical Booking",
-    category: "AI voice automation",
+    category: "AI voice and automation system",
     year: "2025 – 2026",
     role: "Automation Architect",
     size: "compact",
     ground: "granite",
-    line: "A voice agent that books therapy appointments by phone and handles everything that follows.",
+    line: "A front desk that runs itself. An AI voice agent books therapy appointments by phone, and a system of automations handles everything around the call.",
     chapters: [
       {
         title: "The problem.",
-        body: "Every booking at a therapy clinic meant a call, a calendar check and a string of follow-ups, all handled by hand at the front desk.",
+        body: "A therapy clinic’s front desk ran on people: answering calls, checking calendars, raising tickets, sending confirmations and reminders, and passing messages to the team. Every booking meant the same string of manual steps.",
       },
       {
-        title: "The idea.",
-        body: "Let an AI voice agent answer. It talks with the caller, checks real availability, respects each therapist’s limits and confirms a slot, or offers another when that one is full.",
+        title: "The system.",
+        body: "An AI voice agent answers the phone. It talks with the caller, checks real availability, respects each therapist’s limits and confirms a slot, or offers another when that one is full. Behind it, a set of connected automations links the calendar, the ticket desk, email, text messages and the team’s inbox.",
       },
       {
         title: "What changed.",
-        body: "One booking now sets off everything after it: a ticket, a confirmation email, a text reminder and a message to the team. The follow-up runs on its own.",
+        body: "One booking now sets off everything after it: a ticket, a confirmation email, a text reminder and a message to the team. Almost all of the reception work runs on its own, and the staff spend their time with patients.",
       },
     ],
-    numbers: [
-      { value: "4", label: "follow-up channels" },
-      { value: "Live", label: "availability on every call" },
-    ],
-    tech: ["Retell AI", "Make.com", "Google Apps Script"],
+    numbers: [],
+    tech: ["Retell AI", "Make.com", "Google Apps Script", "Freshdesk"],
   },
   {
     index: "06",
@@ -537,11 +526,7 @@ export const projects: Project[] = [
         body: "A working final-year project with accounts, three roles, stores, reviews and seller analytics. Affiliate tracking stayed a prototype.",
       },
     ],
-    numbers: [
-      { value: "3", label: "user roles" },
-      { value: "3-person", label: "team" },
-      { value: "Live", label: "seller analytics" },
-    ],
+    numbers: [],
     tech: ["React Native", "Expo", "TypeScript", "Firebase"],
   },
   {
@@ -581,12 +566,12 @@ export const projects: Project[] = [
     slug: "monthwisetravel",
     name: "MonthWiseTravel",
     kind: "When to Go, Where",
-    category: "Growth experiment",
+    category: "Programmatic SEO site",
     year: "2026",
     role: "Solo build",
     size: "compact",
     ground: "snow",
-    line: "Answers “when should I visit?” for 15 destinations, using ten years of weather data.",
+    line: "Answers “when should I visit?” for 15 destinations, and shows what search alone can do: around 44K impressions in one month.",
     chapters: [
       {
         title: "The question.",
@@ -597,16 +582,17 @@ export const projects: Project[] = [
         body: "Take ten years of daily weather for 15 destinations and turn it into one verdict a month: great, good, mixed or avoid. One configuration file produces every page.",
       },
       {
-        title: "What changed.",
-        body: "The site launched with 208 pages, and Google indexed 176 of them. A small, useful dataset was enough to get a brand-new site into search.",
+        title: "What search did.",
+        body: "The site launched with 208 pages, and Google indexed 176 of them. In December 2026 it drew around 44K search impressions, and it earns revenue from that traffic. A small, useful dataset was enough to turn search into a working business.",
       },
     ],
     numbers: [
+      { value: "44K", label: "search impressions in one month" },
       { value: "208", label: "pages" },
       { value: "176", label: "indexed by Google" },
       { value: "~55K", label: "weather records" },
     ],
-    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Open-Meteo"],
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Open-Meteo", "Programmatic SEO", "Google Search Console", "Structured data"],
     links: [
       { label: "Live site", href: "https://monthwisetravel.vercel.app" },
       { label: "Source", href: "https://github.com/SaadBinYounas-SE/monthwisetravel" },
@@ -633,14 +619,14 @@ export const lifecycle = [
 
 /** One-line run summaries shown in the hero readout. Each is a fact from a project above. */
 export const runLog = [
-  { job: "sidago-crm", result: "36K leads" },
+  { job: "sidago-crm", result: "1M+ leads" },
   { job: "brandlift-ai", result: "url to campaign" },
   { job: "citytown", result: "341 indexed" },
-  { job: "pseo-nl", result: "2 languages" },
+  { job: "pseo-nl", result: "15+ languages" },
   { job: "shiftgrit", result: "books by phone" },
   { job: "easyrozee", result: "3 roles" },
   { job: "prospect-engine", result: "14+ fields" },
-  { job: "monthwisetravel", result: "208 pages" },
+  { job: "monthwisetravel", result: "44K impressions" },
 ] as const;
 
 /* ------------------------------------------------------------------ */

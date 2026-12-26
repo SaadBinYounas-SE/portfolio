@@ -156,3 +156,14 @@ mountain section, red contact block, fonts, palette) is unchanged. Nothing on th
 - [x] Phase 5. Dev server on port 3001, final check of all routes.
 
 Next: Saad reviews on localhost. Nothing is pushed, merged or deployed. Known leftovers: `text-rock` labels on `ice` in a few scenes are below 4.5:1 contrast; the hero portrait preload warning in dev; reduced motion was checked in code, not rendered.
+
+## Copy pass, 26 Dec 2026 (Saad's review notes)
+
+- Numbers strip now uses figures Saad gave: 1M+ leads, 44K impressions in a month, 15+ languages, 6 brands, 100+ automations, 15+ products.
+- Sidago CRM: chapters and the before-and-after table made high level (no table, field or route counts). Numbers are 1M+ leads and 3 to 6 brands.
+- `numbers` may be empty; the case study then skips "In numbers" (BrandLift AI, ShiftGrit, EasyRozee).
+- CityTown, PSEO.nl and MonthWiseTravel are framed as programmatic SEO work. PSEO.nl: 15+ languages, 10+ free tools, no "Pre-launch".
+- ShiftGrit described as a whole front-desk system, not only a voice agent.
+- Growth Engineer experience: generic bullets, no project names, Jul 2026 to present, SEO tools in the stack.
+- "Built with" is now a large tile grid on every case study.
+- To confirm with Saad: the Growth Engineer start (Jul 2026) overlaps the Automaxion end date (Nov 2026); Freshdesk in the ShiftGrit stack.

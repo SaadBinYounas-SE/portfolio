@@ -95,6 +95,7 @@ export default async function CaseStudy({ params }: Props) {
       )}
 
       {/* 4. numbers, very large */}
+      {p.numbers.length > 0 && (
       <section aria-labelledby="numbers-h" className="bg-granite text-snow">
         <h2 id="numbers-h" className="data gutter pt-10 text-mist md:pt-14">In numbers</h2>
         <dl className="gutter grid gap-x-10 pb-6 pt-4 md:grid-cols-2 md:pb-10">
@@ -106,22 +107,24 @@ export default async function CaseStudy({ params }: Props) {
           ))}
         </dl>
       </section>
+      )}
 
       {/* 5. built with */}
-      <section aria-labelledby="stack-h" className="gutter grid gap-x-10 gap-y-8 bg-snow py-16 md:py-24 lg:grid-cols-12">
-        <h2 id="stack-h" className="text-[clamp(2.25rem,3.8vw,3.75rem)] font-medium leading-[0.98] tracking-[-0.04em] lg:col-span-4">
-          Built with
-        </h2>
-        <div className="lg:col-span-7 lg:col-start-6">
-          <ul className="grid border-t border-ink/25 sm:grid-cols-2 sm:gap-x-10">
-            {p.tech.map((t) => (
-              <li key={t} className="flex items-center gap-3 border-b border-ink/25 py-3.5 font-medium">
-                <TechLogo name={t} className="h-[1.125rem] w-[1.125rem]" />
-                {t}
-              </li>
-            ))}
-          </ul>
-          <a href="#contact" className="group mt-10 flex max-w-md items-center justify-between bg-jacket px-5 py-4 text-lg font-medium transition-colors duration-300 hover:bg-ink hover:text-snow">
+      <section aria-labelledby="stack-h" className="bg-snow">
+        <div className="gutter flex flex-wrap items-end justify-between gap-x-10 gap-y-4 pb-10 pt-16 md:pb-14 md:pt-24">
+          <h2 id="stack-h" className="display text-[clamp(3rem,8.5vw,8.5rem)]">Built with</h2>
+          <p className="data mb-2 text-rock">{String(p.tech.length).padStart(2, "0")} tools and methods</p>
+        </div>
+        <ul className="grid grid-cols-2 border-t border-ink/25 md:grid-cols-3 xl:grid-cols-4">
+          {p.tech.map((t) => (
+            <li key={t} className="flex min-h-36 flex-col justify-between gap-6 border-b border-r border-ink/25 px-[var(--gutter)] py-6 md:min-h-44 md:py-7">
+              <TechLogo name={t} className="h-8 w-8 md:h-10 md:w-10" />
+              <span className="text-xl font-medium leading-tight tracking-[-0.02em] md:text-2xl">{t}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="gutter py-10 md:py-14">
+          <a href="#contact" className="group flex max-w-md items-center justify-between bg-jacket px-5 py-4 text-lg font-medium transition-colors duration-300 hover:bg-ink hover:text-snow">
             Discuss a project like this
             <Arrow className="h-5 w-5 rotate-90 transition-transform duration-500 ease-out-expo group-hover:translate-y-1" />
           </a>

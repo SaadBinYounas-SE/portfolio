@@ -1,7 +1,8 @@
 const rows = [
-  ["Data", "16 tables, 489 fields", "27 PostgreSQL tables"],
-  ["Background work", "40+ scripts, plus an n8n server", "Dedicated service, message queue, 18 scheduled jobs"],
-  ["Access", "Airtable's own permissions", "Three roles, separated by brand, with an audit trail"],
+  ["Data", "One shared no-code base", "A purpose-built relational database"],
+  ["Background work", "Dozens of scripts, plus a separate automation server", "A dedicated service with a message queue and scheduled jobs"],
+  ["Access", "The platform’s own permissions", "Roles separated by brand, with an audit trail"],
+  ["Scale", "Three brands", "Six brands, with a seventh on the way"],
 ] as const;
 
 /* Rows are laid out with CSS grid so the table can stack on phones. The explicit roles

@@ -47,14 +47,22 @@ export default function SelectedWork() {
                   </div>
 
                   <div className={`flex items-end justify-between gap-6 border-t pt-5 ${lineClass[p.ground]}`}>
-                    <dl className="flex flex-wrap gap-x-7 gap-y-3">
-                      {p.numbers.slice(0, 3).map((n) => (
-                        <div key={n.label}>
-                          <dd className="text-2xl font-medium leading-none tracking-[-0.03em]">{n.value}</dd>
-                          <dt className={`data mt-1.5 ${softClass[p.ground]}`}>{n.label}</dt>
-                        </div>
-                      ))}
-                    </dl>
+                    {p.numbers.length > 0 ? (
+                      <dl className="flex flex-wrap gap-x-7 gap-y-3">
+                        {p.numbers.slice(0, 3).map((n) => (
+                          <div key={n.label}>
+                            <dd className="text-2xl font-medium leading-none tracking-[-0.03em]">{n.value}</dd>
+                            <dt className={`data mt-1.5 ${softClass[p.ground]}`}>{n.label}</dt>
+                          </div>
+                        ))}
+                      </dl>
+                    ) : (
+                      <ul className={`data flex flex-wrap gap-x-5 gap-y-1.5 ${softClass[p.ground]}`}>
+                        {p.tech.slice(0, 4).map((t) => (
+                          <li key={t}>{t}</li>
+                        ))}
+                      </ul>
+                    )}
                     <span className="flex shrink-0 items-center gap-2 font-medium">
                       <span className="link-rule group-hover:bg-[length:100%_1px] group-focus-visible:bg-[length:100%_1px]">Case study</span>
                       <Arrow className="h-4 w-4 transition-transform duration-500 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
